@@ -139,6 +139,9 @@ header.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 70
 
 /* ============ SECTION SCAFFOLD ============ */
 section{padding:var(--space-3xl) 0;position:relative}
+/* sections that are themselves .wrap need their vertical padding restored
+   (.wrap's padding shorthand otherwise wins on specificity and zeroes it) */
+section.wrap{padding-top:var(--space-3xl);padding-bottom:var(--space-3xl)}
 .sec-title{font-size:var(--text-3xl);font-weight:480;margin-bottom:var(--space-md);max-width:18ch}
 .sec-title em{color:var(--color-accent)}
 .sec-intro{max-width:62ch;color:var(--color-ink-soft);font-size:var(--text-lg)}
