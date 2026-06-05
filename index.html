@@ -108,7 +108,11 @@ nav .live{width:8px;height:8px;border-radius:50%;background:var(--color-green);b
 nav .links{display:flex;gap:var(--space-md);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 nav .links a{color:var(--color-ink-soft);text-decoration:none;padding:7px 11px;border-radius:var(--radius-pill);transition:color var(--dur-1) var(--ease-out),background var(--dur-1) var(--ease-out);white-space:nowrap}
 nav .links a:hover{color:var(--color-ink);background:var(--color-paper-3)}
-@media(max-width:860px){nav .links{display:none}nav{padding:10px 18px}}
+@media(max-width:860px){nav .links{display:none}nav{padding:9px 9px 9px 16px;gap:var(--space-sm)}}
+.lang-toggle{display:flex;gap:2px;background:var(--color-paper-3);border-radius:var(--radius-pill);padding:3px;flex:0 0 auto}
+.lang-btn{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.04em;padding:6px 10px;border-radius:var(--radius-pill);border:none;background:transparent;color:var(--color-ink-faint);cursor:pointer;transition:color var(--dur-1) var(--ease-out),background var(--dur-1) var(--ease-out)}
+.lang-btn:hover{color:var(--color-ink)}
+.lang-btn.on{background:var(--color-accent);color:var(--color-on-accent)}
 
 /* ============ HERO ============ */
 header.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;position:relative}
@@ -345,14 +349,18 @@ footer a:hover{text-decoration:underline}
 <body>
 
 <nav>
-  <div class="brand"><span class="live"></span>AGENTS · FIELD GUIDE</div>
+  <div class="brand"><span class="live"></span><span data-t="navBrand">AGENTS · FIELD GUIDE</span></div>
   <div class="links">
-    <a href="#idea">Idea</a>
-    <a href="#versus">Bot vs Agent</a>
-    <a href="#loop">The Loop</a>
-    <a href="#demo">Watch It</a>
-    <a href="#build">Build One</a>
-    <a href="#glossary">Glossary</a>
+    <a href="#idea" data-t="navIdea">Idea</a>
+    <a href="#versus" data-t="navVersus">Bot vs Agent</a>
+    <a href="#loop" data-t="navLoop">The Loop</a>
+    <a href="#demo" data-t="navWatch">Watch It</a>
+    <a href="#build" data-t="navBuild">Build One</a>
+    <a href="#glossary" data-t="navGlossary">Glossary</a>
+  </div>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="sq">SQ</button>
   </div>
 </nav>
 
@@ -360,13 +368,13 @@ footer a:hover{text-decoration:underline}
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="kick">An interactive field guide</div>
-      <h1>How AI<br/><em>agents</em> work</h1>
-      <p class="lede">A chatbot <b>answers</b>. An agent <b>acts</b> — it plans, uses real tools, looks at what happened, and tries again until the job is done. This page takes that apart, slowly and visually, until it clicks.</p>
+      <div class="kick" data-t="heroKick">An interactive field guide</div>
+      <h1 data-t="heroH1">How AI<br/><em>agents</em> work</h1>
+      <p class="lede" data-t="heroLede">A chatbot <b>answers</b>. An agent <b>acts</b> — it plans, uses real tools, looks at what happened, and tries again until the job is done. This page takes that apart, slowly and visually, until it clicks.</p>
       <div class="meta">
-        <span>No jargon left unexplained</span>
-        <span>Two live demos</span>
-        <span>Built to share</span>
+        <span data-t="heroMeta1">No jargon left unexplained</span>
+        <span data-t="heroMeta2">Two live demos</span>
+        <span data-t="heroMeta3">Built to share</span>
       </div>
     </div>
 
@@ -376,19 +384,19 @@ footer a:hover{text-decoration:underline}
         <rect class="sch-loop" x="70" y="70" width="220" height="220" rx="110"/>
         <rect class="sch-flow" x="70" y="70" width="220" height="220" rx="110"/>
         <!-- nodes -->
-        <g><circle class="sch-node" cx="180" cy="70" r="34"/><text class="sch-node-lbl" x="180" y="74" text-anchor="middle">Think</text></g>
-        <g><circle class="sch-node" cx="290" cy="180" r="34"/><text class="sch-node-lbl" x="290" y="184" text-anchor="middle">Act</text></g>
-        <g><circle class="sch-node" cx="180" cy="290" r="34"/><text class="sch-node-lbl" x="180" y="294" text-anchor="middle">Observe</text></g>
-        <g><circle class="sch-node" cx="70" cy="180" r="34"/><text class="sch-node-lbl" x="70" y="184" text-anchor="middle">Decide</text></g>
+        <g><circle class="sch-node" cx="180" cy="70" r="34"/><text class="sch-node-lbl" x="180" y="74" text-anchor="middle" data-tt="nodeThink">Think</text></g>
+        <g><circle class="sch-node" cx="290" cy="180" r="34"/><text class="sch-node-lbl" x="290" y="184" text-anchor="middle" data-tt="nodeAct">Act</text></g>
+        <g><circle class="sch-node" cx="180" cy="290" r="34"/><text class="sch-node-lbl" x="180" y="294" text-anchor="middle" data-tt="nodeObserve">Observe</text></g>
+        <g><circle class="sch-node" cx="70" cy="180" r="34"/><text class="sch-node-lbl" x="70" y="184" text-anchor="middle" data-tt="nodeDecide">Decide</text></g>
         <!-- core -->
         <circle class="sch-core" cx="180" cy="180" r="44"/>
-        <text class="sch-core-lbl" x="180" y="176" text-anchor="middle">the</text>
-        <text class="sch-core-lbl" x="180" y="190" text-anchor="middle">agent</text>
-        <text class="sch-core-lbl" x="180" y="204" text-anchor="middle">loop</text>
+        <text class="sch-core-lbl" x="180" y="176" text-anchor="middle" data-tt="heroCore1">the</text>
+        <text class="sch-core-lbl" x="180" y="190" text-anchor="middle" data-tt="heroCore2">agent</text>
+        <text class="sch-core-lbl" x="180" y="204" text-anchor="middle" data-tt="heroCore3">loop</text>
       </svg>
     </div>
   </div>
-  <div class="scroll-hint"><span class="bar"></span>Scroll to begin</div>
+  <div class="scroll-hint"><span class="bar"></span><span data-t="scrollHint">Scroll to begin</span></div>
 </header>
 
 <div class="rule"></div>
@@ -396,40 +404,40 @@ footer a:hover{text-decoration:underline}
 <!-- ============ 01 · THE IDEA ============ -->
 <section id="idea" class="wrap module">
   <div class="reveal">
-    <div class="kick">The core idea</div>
-    <h2 class="sec-title">An agent is three things working <em>together</em></h2>
-    <p class="sec-intro">Strip away the hype and every AI agent is the same recipe: a brain to think, hands to do things, and a loop that lets it keep going on its own. Hover each module.</p>
+    <div class="kick" data-t="ideaKick">The core idea</div>
+    <h2 class="sec-title" data-t="ideaTitle">An agent is three things working <em>together</em></h2>
+    <p class="sec-intro" data-t="ideaIntro">Strip away the hype and every AI agent is the same recipe: a brain to think, hands to do things, and a loop that lets it keep going on its own. Hover each module.</p>
   </div>
 
   <div class="pillars">
     <div class="pillar p1 reveal">
-      <div class="ix">PART 01</div>
+      <div class="ix" data-t="p1ix">PART 01</div>
       <div class="glyph" data-icon="cpu"></div>
-      <h3>The Model</h3>
-      <p>A large language model is the reasoning engine. It reads the situation, decides what to do next, and writes the plan in words. On its own, though, it can only <em>talk</em> — it can't touch the world.</p>
-      <span class="tag">the brain · the LLM</span>
+      <h3 data-t="p1h3">The Model</h3>
+      <p data-t="p1p">A large language model is the reasoning engine. It reads the situation, decides what to do next, and writes the plan in words. On its own, though, it can only <em>talk</em> — it can't touch the world.</p>
+      <span class="tag" data-t="p1tag">the brain · the LLM</span>
     </div>
     <div class="pillar p2 reveal">
-      <div class="ix">PART 02</div>
+      <div class="ix" data-t="p2ix">PART 02</div>
       <div class="glyph" data-icon="wrench"></div>
-      <h3>The Tools</h3>
-      <p>Tools are real actions the model is allowed to take: search the web, run code, query a database, send an email. Each one is a function the model can call by name and get a result back from.</p>
-      <span class="tag">the hands · functions</span>
+      <h3 data-t="p2h3">The Tools</h3>
+      <p data-t="p2p">Tools are real actions the model is allowed to take: search the web, run code, query a database, send an email. Each one is a function the model can call by name and get a result back from.</p>
+      <span class="tag" data-t="p2tag">the hands · functions</span>
     </div>
     <div class="pillar p3 reveal">
-      <div class="ix">PART 03</div>
+      <div class="ix" data-t="p3ix">PART 03</div>
       <div class="glyph" data-icon="repeat"></div>
-      <h3>The Loop</h3>
-      <p>The magic glue. Instead of replying once, the agent runs a cycle — think, act, observe — over and over, feeding each result back in, until the goal is reached. Autonomy lives <em>here</em>.</p>
-      <span class="tag">the agent loop</span>
+      <h3 data-t="p3h3">The Loop</h3>
+      <p data-t="p3p">The magic glue. Instead of replying once, the agent runs a cycle — think, act, observe — over and over, feeding each result back in, until the goal is reached. Autonomy lives <em>here</em>.</p>
+      <span class="tag" data-t="p3tag">the agent loop</span>
     </div>
   </div>
 
   <div class="equation reveal">
-    <span class="e m">Model</span><span class="op">+</span>
-    <span class="e t">Tools</span><span class="op">+</span>
-    <span class="e l">Loop</span><span class="op">=</span>
-    <span class="e a">An Agent</span>
+    <span class="e m" data-t="eqModel">Model</span><span class="op">+</span>
+    <span class="e t" data-t="eqTools">Tools</span><span class="op">+</span>
+    <span class="e l" data-t="eqLoop">Loop</span><span class="op">=</span>
+    <span class="e a" data-t="eqAgent">An Agent</span>
   </div>
 </section>
 
@@ -438,33 +446,33 @@ footer a:hover{text-decoration:underline}
 <!-- ============ 02 · BOT VS AGENT ============ -->
 <section id="versus" class="wrap module">
   <div class="reveal">
-    <div class="kick">The key distinction</div>
-    <h2 class="sec-title">Chatbot vs. Agent</h2>
-    <p class="sec-intro">The single most useful comparison to hold in your head. Same underlying model — wildly different behaviour.</p>
+    <div class="kick" data-t="vsKick">The key distinction</div>
+    <h2 class="sec-title" data-t="vsTitle">Chatbot vs. Agent</h2>
+    <p class="sec-intro" data-t="vsIntro">The single most useful comparison to hold in your head. Same underlying model — wildly different behaviour.</p>
   </div>
 
   <div class="versus reveal">
     <div class="vcard bot">
-      <h4>Plain Chatbot</h4>
-      <div class="big">Replies once, then stops.</div>
+      <h4 data-t="botH4">Plain Chatbot</h4>
+      <div class="big" data-t="botBig">Replies once, then stops.</div>
       <ul>
-        <li><span class="mk">—</span> You ask, it answers in a single shot.</li>
-        <li><span class="mk">—</span> Only knows what it was trained on.</li>
-        <li><span class="mk">—</span> Can't check facts or take actions.</li>
-        <li><span class="mk">—</span> If it's wrong, it stays wrong.</li>
-        <li><span class="mk">—</span> You do the follow-up work.</li>
+        <li><span class="mk">—</span> <span data-t="botLi1">You ask, it answers in a single shot.</span></li>
+        <li><span class="mk">—</span> <span data-t="botLi2">Only knows what it was trained on.</span></li>
+        <li><span class="mk">—</span> <span data-t="botLi3">Can't check facts or take actions.</span></li>
+        <li><span class="mk">—</span> <span data-t="botLi4">If it's wrong, it stays wrong.</span></li>
+        <li><span class="mk">—</span> <span data-t="botLi5">You do the follow-up work.</span></li>
       </ul>
     </div>
     <div class="vs-pill">VS</div>
     <div class="vcard agent">
-      <h4>AI Agent</h4>
-      <div class="big">Works the problem until it's solved.</div>
+      <h4 data-t="agH4">AI Agent</h4>
+      <div class="big" data-t="agBig">Works the problem until it's solved.</div>
       <ul>
-        <li><span class="mk">+</span> Breaks the goal into steps and plans.</li>
-        <li><span class="mk">+</span> Reaches for live tools and real data.</li>
-        <li><span class="mk">+</span> Sees the result of each action.</li>
-        <li><span class="mk">+</span> Notices mistakes and self-corrects.</li>
-        <li><span class="mk">+</span> Keeps looping until the job is done.</li>
+        <li><span class="mk">+</span> <span data-t="agLi1">Breaks the goal into steps and plans.</span></li>
+        <li><span class="mk">+</span> <span data-t="agLi2">Reaches for live tools and real data.</span></li>
+        <li><span class="mk">+</span> <span data-t="agLi3">Sees the result of each action.</span></li>
+        <li><span class="mk">+</span> <span data-t="agLi4">Notices mistakes and self-corrects.</span></li>
+        <li><span class="mk">+</span> <span data-t="agLi5">Keeps looping until the job is done.</span></li>
       </ul>
     </div>
   </div>
@@ -474,9 +482,9 @@ footer a:hover{text-decoration:underline}
 <section id="loop">
   <div class="wrap">
     <div class="reveal">
-      <div class="kick">The engine</div>
-      <h2 class="sec-title">The <em>agent loop</em>, one beat at a time</h2>
-      <p class="sec-intro">This little cycle is the whole trick. Click any stage on the ring, or press play and watch it turn. Each loop the agent gets a little closer to the goal.</p>
+      <div class="kick" data-t="loopKick">The engine</div>
+      <h2 class="sec-title" data-t="loopTitle">The <em>agent loop</em>, one beat at a time</h2>
+      <p class="sec-intro" data-t="loopIntro">This little cycle is the whole trick. Click any stage on the ring, or press play and watch it turn. Each loop the agent gets a little closer to the goal.</p>
     </div>
 
     <div class="loop-stage">
@@ -488,29 +496,29 @@ footer a:hover{text-decoration:underline}
           <path id="arc3" class="loop-arc" d="M 108 210 A 118 118 0 0 1 210 92"/>
 
           <circle cx="210" cy="210" r="58" fill="var(--color-paper-2)" stroke="var(--color-line)" stroke-width="1.5"/>
-          <text x="210" y="200" text-anchor="middle" class="loop-center-txt">until</text>
-          <text x="210" y="216" text-anchor="middle" class="loop-center-txt">goal</text>
-          <text x="210" y="232" text-anchor="middle" class="loop-center-txt">met</text>
+          <text x="210" y="200" text-anchor="middle" class="loop-center-txt" data-tt="loopCen1">until</text>
+          <text x="210" y="216" text-anchor="middle" class="loop-center-txt" data-tt="loopCen2">goal</text>
+          <text x="210" y="232" text-anchor="middle" class="loop-center-txt" data-tt="loopCen3">met</text>
 
           <g class="loop-node-hit" data-step="0">
             <circle class="ln-circle" cx="210" cy="92" r="52" fill="var(--color-paper-3)" stroke="var(--color-line)" stroke-width="1.6"/>
-            <text x="210" y="88" text-anchor="middle" class="ln-label">Think</text>
-            <text x="210" y="106" text-anchor="middle" class="ln-sub">reason</text>
+            <text x="210" y="88" text-anchor="middle" class="ln-label" data-tt="nodeThink">Think</text>
+            <text x="210" y="106" text-anchor="middle" class="ln-sub" data-tt="subReason">reason</text>
           </g>
           <g class="loop-node-hit" data-step="1">
             <circle class="ln-circle" cx="312" cy="210" r="52" fill="var(--color-paper-3)" stroke="var(--color-line)" stroke-width="1.6"/>
-            <text x="312" y="206" text-anchor="middle" class="ln-label">Act</text>
-            <text x="312" y="224" text-anchor="middle" class="ln-sub">use a tool</text>
+            <text x="312" y="206" text-anchor="middle" class="ln-label" data-tt="nodeAct">Act</text>
+            <text x="312" y="224" text-anchor="middle" class="ln-sub" data-tt="subTool">use a tool</text>
           </g>
           <g class="loop-node-hit" data-step="2">
             <circle class="ln-circle" cx="210" cy="328" r="52" fill="var(--color-paper-3)" stroke="var(--color-line)" stroke-width="1.6"/>
-            <text x="210" y="324" text-anchor="middle" class="ln-label">Observe</text>
-            <text x="210" y="342" text-anchor="middle" class="ln-sub">read result</text>
+            <text x="210" y="324" text-anchor="middle" class="ln-label" data-tt="nodeObserve">Observe</text>
+            <text x="210" y="342" text-anchor="middle" class="ln-sub" data-tt="subResult">read result</text>
           </g>
           <g class="loop-node-hit" data-step="3">
             <circle class="ln-circle" cx="108" cy="210" r="52" fill="var(--color-paper-3)" stroke="var(--color-line)" stroke-width="1.6"/>
-            <text x="108" y="206" text-anchor="middle" class="ln-label">Decide</text>
-            <text x="108" y="224" text-anchor="middle" class="ln-sub">done?</text>
+            <text x="108" y="206" text-anchor="middle" class="ln-label" data-tt="nodeDecide">Decide</text>
+            <text x="108" y="224" text-anchor="middle" class="ln-sub" data-tt="subDone">done?</text>
           </g>
         </svg>
       </div>
@@ -536,19 +544,19 @@ footer a:hover{text-decoration:underline}
 <!-- ============ 04 · WATCH IT THINK ============ -->
 <section id="demo" class="wrap module">
   <div class="reveal">
-    <div class="kick">See it for real</div>
-    <h2 class="sec-title">Watch an agent <em>think</em></h2>
-    <p class="sec-intro">Theory is fine, watching is better. Here's a real agent solving one small task. Press <b>Step</b> to advance and watch the loop from section 3 actually happen.</p>
+    <div class="kick" data-t="demoKick">See it for real</div>
+    <h2 class="sec-title" data-t="demoTitle">Watch an agent <em>think</em></h2>
+    <p class="sec-intro" data-t="demoIntro">Theory is fine, watching is better. Here's a real agent solving one small task. Press <b>Step</b> to advance and watch the loop from section 3 actually happen.</p>
   </div>
 
   <div class="trace reveal">
     <div class="trace-head">
-      <span class="id">agent-run · live trace</span>
+      <span class="id" data-t="demoTraceId">agent-run · live trace</span>
       <span class="stat" id="demoStat">running</span>
     </div>
     <div class="trace-prompt">
-      <span class="u">User goal</span>
-      <span class="q">“I'm flying to Paris tomorrow. Do I need to pack an umbrella?”</span>
+      <span class="u" data-t="demoPromptU">User goal</span>
+      <span class="q" data-t="demoPromptQ">“I'm flying to Paris tomorrow. Do I need to pack an umbrella?”</span>
     </div>
     <div class="trace-body" id="demoBody"></div>
   </div>
@@ -566,16 +574,16 @@ footer a:hover{text-decoration:underline}
 <section id="build">
   <div class="wrap">
     <div class="reveal">
-      <div class="kick">Your turn</div>
-      <h2 class="sec-title">Build your own <em>agent</em></h2>
-      <p class="sec-intro">Pick a goal, choose which tools your agent may use, then run it. Now the lesson: switch a tool <b>off</b> and run again — watch the agent get stuck. <b>An agent can only do what its tools allow.</b></p>
+      <div class="kick" data-t="buildKick">Your turn</div>
+      <h2 class="sec-title" data-t="buildTitle">Build your own <em>agent</em></h2>
+      <p class="sec-intro" data-t="buildIntro">Pick a goal, choose which tools your agent may use, then run it. Now the lesson: switch a tool <b>off</b> and run again — watch the agent get stuck. <b>An agent can only do what its tools allow.</b></p>
     </div>
 
     <div class="builder reveal">
       <div class="build-controls">
-        <div class="ctl-label"><span class="n">1</span> Choose a goal</div>
+        <div class="ctl-label"><span class="n">1</span> <span data-t="ctl1">Choose a goal</span></div>
         <div class="goal-list" id="goalList"></div>
-        <div class="ctl-label"><span class="n">2</span> Give it tools</div>
+        <div class="ctl-label"><span class="n">2</span> <span data-t="ctl2">Give it tools</span></div>
         <div class="tool-grid" id="toolGrid"></div>
         <div class="build-run">
           <button class="btn" id="buildRun">Run agent</button>
@@ -586,7 +594,7 @@ footer a:hover{text-decoration:underline}
       <div>
         <div class="trace">
           <div class="trace-head">
-            <span class="id">your-agent · live trace</span>
+            <span class="id" data-t="buildTraceId">your-agent · live trace</span>
             <span class="stat" id="buildStat">idle</span>
           </div>
           <div class="trace-body" id="buildBody"></div>
@@ -602,36 +610,36 @@ footer a:hover{text-decoration:underline}
 <!-- ============ 06 · ANATOMY ============ -->
 <section id="anatomy" class="wrap module">
   <div class="reveal">
-    <div class="kick">Under the hood</div>
-    <h2 class="sec-title">The anatomy of an agent</h2>
-    <p class="sec-intro">Beyond the three core parts, real agents add a few organs that make them reliable. Here's the full body.</p>
+    <div class="kick" data-t="anaKick">Under the hood</div>
+    <h2 class="sec-title" data-t="anaTitle">The anatomy of an agent</h2>
+    <p class="sec-intro" data-t="anaIntro">Beyond the three core parts, real agents add a few organs that make them reliable. Here's the full body.</p>
   </div>
 
   <div class="anatomy">
     <div class="acard reveal"><div class="num">1</div><div>
-      <h3>Goal &amp; Instructions</h3>
-      <p>What you want done, plus a system prompt setting the agent's role, rules, and personality. The agent's job description.</p>
-      <span class="syn">the brief</span></div></div>
+      <h3 data-t="a1h3">Goal &amp; Instructions</h3>
+      <p data-t="a1p">What you want done, plus a system prompt setting the agent's role, rules, and personality. The agent's job description.</p>
+      <span class="syn" data-t="a1syn">the brief</span></div></div>
     <div class="acard reveal"><div class="num">2</div><div>
-      <h3>Reasoning Model</h3>
-      <p>The LLM that does the thinking and chooses each action. Better models plan further ahead and recover from mistakes more gracefully.</p>
-      <span class="syn">the brain</span></div></div>
+      <h3 data-t="a2h3">Reasoning Model</h3>
+      <p data-t="a2p">The LLM that does the thinking and chooses each action. Better models plan further ahead and recover from mistakes more gracefully.</p>
+      <span class="syn" data-t="a2syn">the brain</span></div></div>
     <div class="acard reveal"><div class="num">3</div><div>
-      <h3>Tools / Functions</h3>
-      <p>The verbs available to the agent — search, code, calculate, call an API. The model picks one, fills the inputs, and receives the output.</p>
-      <span class="syn">the hands</span></div></div>
+      <h3 data-t="a3h3">Tools / Functions</h3>
+      <p data-t="a3p">The verbs available to the agent — search, code, calculate, call an API. The model picks one, fills the inputs, and receives the output.</p>
+      <span class="syn" data-t="a3syn">the hands</span></div></div>
     <div class="acard reveal"><div class="num">4</div><div>
-      <h3>Memory &amp; Context</h3>
-      <p>A running record of everything tried and learned so far. Short-term lives in the conversation; long-term can be saved to files or a database.</p>
-      <span class="syn">the notebook</span></div></div>
+      <h3 data-t="a4h3">Memory &amp; Context</h3>
+      <p data-t="a4p">A running record of everything tried and learned so far. Short-term lives in the conversation; long-term can be saved to files or a database.</p>
+      <span class="syn" data-t="a4syn">the notebook</span></div></div>
     <div class="acard reveal"><div class="num">5</div><div>
-      <h3>The Orchestration Loop</h3>
-      <p>The code that keeps calling the model, runs whichever tool it asks for, feeds the result back, and repeats — the heartbeat that turns thinking into doing.</p>
-      <span class="syn">the engine</span></div></div>
+      <h3 data-t="a5h3">The Orchestration Loop</h3>
+      <p data-t="a5p">The code that keeps calling the model, runs whichever tool it asks for, feeds the result back, and repeats — the heartbeat that turns thinking into doing.</p>
+      <span class="syn" data-t="a5syn">the engine</span></div></div>
     <div class="acard reveal"><div class="num">6</div><div>
-      <h3>A Stopping Rule</h3>
-      <p>How the agent knows it's finished: the goal is met, a step limit is hit, or a human is asked to confirm. Without this, it would loop forever.</p>
-      <span class="syn">the brakes</span></div></div>
+      <h3 data-t="a6h3">A Stopping Rule</h3>
+      <p data-t="a6p">How the agent knows it's finished: the goal is met, a step limit is hit, or a human is asked to confirm. Without this, it would loop forever.</p>
+      <span class="syn" data-t="a6syn">the brakes</span></div></div>
   </div>
 </section>
 
@@ -640,28 +648,28 @@ footer a:hover{text-decoration:underline}
 <!-- ============ 07 · GLOSSARY ============ -->
 <section id="glossary" class="wrap module">
   <div class="reveal">
-    <div class="kick">Decoder ring</div>
-    <h2 class="sec-title">The words people throw around</h2>
-    <p class="sec-intro">Every term you'll hear in an article about agents, in plain English.</p>
+    <div class="kick" data-t="gloKick">Decoder ring</div>
+    <h2 class="sec-title" data-t="gloTitle">The words people throw around</h2>
+    <p class="sec-intro" data-t="gloIntro">Every term you'll hear in an article about agents, in plain English.</p>
   </div>
 
   <dl class="glossary">
-    <div class="term reveal"><dt>LLM<span class="pron">large language model</span></dt>
-      <dd>The AI that predicts text and does the reasoning — the <b>brain</b> of the agent. Examples: Claude, GPT.</dd></div>
-    <div class="term reveal"><dt>Tool calling<span class="pron">function calling</span></dt>
-      <dd>When the model, instead of replying to you, outputs a request to run a specific function with specific inputs. The <b>single most important agent skill</b>.</dd></div>
-    <div class="term reveal"><dt>ReAct<span class="pron">reason + act</span></dt>
-      <dd>The classic pattern of alternating between <b>reasoning</b> out loud and <b>taking an action</b>. Basically the loop in section 3, given a name.</dd></div>
-    <div class="term reveal"><dt>Context window<span class="pron">working memory</span></dt>
-      <dd>How much text the model can “see” at once — goal, history, and tool results all share this space. Fill it up and older details fall out.</dd></div>
-    <div class="term reveal"><dt>Autonomy<span class="pron">self-direction</span></dt>
-      <dd>How many steps the agent takes on its own before needing a human. More autonomy = more power, but also more room to go wrong.</dd></div>
-    <div class="term reveal"><dt>Multi-agent<span class="pron">a team of agents</span></dt>
-      <dd>Several specialised agents working together — one plans, others execute — like a small company instead of a single worker.</dd></div>
-    <div class="term reveal"><dt>MCP<span class="pron">model context protocol</span></dt>
-      <dd>A standard plug for connecting agents to tools and data sources, so any agent can use any compatible tool. Think USB, but for AI.</dd></div>
-    <div class="term reveal"><dt>Hallucination<span class="pron">confident guessing</span></dt>
-      <dd>When the model makes something up. Tools fight this by letting the agent <b>look things up</b> instead of guessing — exactly what you saw in the demo.</dd></div>
+    <div class="term reveal"><dt><span data-t="t1dt">LLM</span><span class="pron" data-t="t1pron">large language model</span></dt>
+      <dd data-t="t1dd">The AI that predicts text and does the reasoning — the <b>brain</b> of the agent. Examples: Claude, GPT.</dd></div>
+    <div class="term reveal"><dt><span data-t="t2dt">Tool calling</span><span class="pron" data-t="t2pron">function calling</span></dt>
+      <dd data-t="t2dd">When the model, instead of replying to you, outputs a request to run a specific function with specific inputs. The <b>single most important agent skill</b>.</dd></div>
+    <div class="term reveal"><dt><span data-t="t3dt">ReAct</span><span class="pron" data-t="t3pron">reason + act</span></dt>
+      <dd data-t="t3dd">The classic pattern of alternating between <b>reasoning</b> out loud and <b>taking an action</b>. Basically the loop in section 3, given a name.</dd></div>
+    <div class="term reveal"><dt><span data-t="t4dt">Context window</span><span class="pron" data-t="t4pron">working memory</span></dt>
+      <dd data-t="t4dd">How much text the model can “see” at once — goal, history, and tool results all share this space. Fill it up and older details fall out.</dd></div>
+    <div class="term reveal"><dt><span data-t="t5dt">Autonomy</span><span class="pron" data-t="t5pron">self-direction</span></dt>
+      <dd data-t="t5dd">How many steps the agent takes on its own before needing a human. More autonomy = more power, but also more room to go wrong.</dd></div>
+    <div class="term reveal"><dt><span data-t="t6dt">Multi-agent</span><span class="pron" data-t="t6pron">a team of agents</span></dt>
+      <dd data-t="t6dd">Several specialised agents working together — one plans, others execute — like a small company instead of a single worker.</dd></div>
+    <div class="term reveal"><dt><span data-t="t7dt">MCP</span><span class="pron" data-t="t7pron">model context protocol</span></dt>
+      <dd data-t="t7dd">A standard plug for connecting agents to tools and data sources, so any agent can use any compatible tool. Think USB, but for AI.</dd></div>
+    <div class="term reveal"><dt><span data-t="t8dt">Hallucination</span><span class="pron" data-t="t8pron">confident guessing</span></dt>
+      <dd data-t="t8dd">When the model makes something up. Tools fight this by letting the agent <b>look things up</b> instead of guessing — exactly what you saw in the demo.</dd></div>
   </dl>
 </section>
 
@@ -670,19 +678,19 @@ footer a:hover{text-decoration:underline}
 <!-- ============ 08 · TAKEAWAY ============ -->
 <section class="takeaway wrap">
   <div class="reveal">
-    <div class="kick">Carry this with you</div>
-    <h2>If you remember one thing: an agent is a model in a <em>loop</em>, holding tools.</h2>
-    <p>That's the whole idea. Everything else — memory, multi-agent teams, fancy protocols — is detail layered on top of think → act → observe, repeat.</p>
+    <div class="kick" data-t="takeKick">Carry this with you</div>
+    <h2 data-t="takeH2">If you remember one thing: an agent is a model in a <em>loop</em>, holding tools.</h2>
+    <p data-t="takeP">That's the whole idea. Everything else — memory, multi-agent teams, fancy protocols — is detail layered on top of think → act → observe, repeat.</p>
     <div class="recap">
-      <span><b>Model</b> · the brain</span>
-      <span><b>Tools</b> · the hands</span>
-      <span><b>Loop</b> · the autonomy</span>
-      <span><b>Goal</b> · the destination</span>
+      <span data-t="recap1"><b>Model</b> · the brain</span>
+      <span data-t="recap2"><b>Tools</b> · the hands</span>
+      <span data-t="recap3"><b>Loop</b> · the autonomy</span>
+      <span data-t="recap4"><b>Goal</b> · the destination</span>
     </div>
   </div>
 </section>
 
-<footer>
+<footer data-t="footer">
   Made to make agents make sense · Share it freely · <a href="#idea">back to top ↑</a>
 </footer>
 
@@ -717,29 +725,163 @@ injectIcons();
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.07+'s';io.observe(el);});
 
+/* ---------- i18n dictionary (English + Albanian) ---------- */
+const T={
+en:{
+navBrand:`AGENTS · FIELD GUIDE`,navIdea:`Idea`,navVersus:`Bot vs Agent`,navLoop:`The Loop`,navWatch:`Watch It`,navBuild:`Build One`,navGlossary:`Glossary`,
+heroKick:`An interactive field guide`,heroH1:`How AI<br/><em>agents</em> work`,heroLede:`A chatbot <b>answers</b>. An agent <b>acts</b> — it plans, uses real tools, looks at what happened, and tries again until the job is done. This page takes that apart, slowly and visually, until it clicks.`,heroMeta1:`No jargon left unexplained`,heroMeta2:`Two live demos`,heroMeta3:`Built to share`,scrollHint:`Scroll to begin`,
+nodeThink:`Think`,nodeAct:`Act`,nodeObserve:`Observe`,nodeDecide:`Decide`,heroCore1:`the`,heroCore2:`agent`,heroCore3:`loop`,loopCen1:`until`,loopCen2:`goal`,loopCen3:`met`,subReason:`reason`,subTool:`use a tool`,subResult:`read result`,subDone:`done?`,
+ideaKick:`The core idea`,ideaTitle:`An agent is three things working <em>together</em>`,ideaIntro:`Strip away the hype and every AI agent is the same recipe: a brain to think, hands to do things, and a loop that lets it keep going on its own. Hover each module.`,
+p1ix:`PART 01`,p1h3:`The Model`,p1p:`A large language model is the reasoning engine. It reads the situation, decides what to do next, and writes the plan in words. On its own, though, it can only <em>talk</em> — it can't touch the world.`,p1tag:`the brain · the LLM`,
+p2ix:`PART 02`,p2h3:`The Tools`,p2p:`Tools are real actions the model is allowed to take: search the web, run code, query a database, send an email. Each one is a function the model can call by name and get a result back from.`,p2tag:`the hands · functions`,
+p3ix:`PART 03`,p3h3:`The Loop`,p3p:`The magic glue. Instead of replying once, the agent runs a cycle — think, act, observe — over and over, feeding each result back in, until the goal is reached. Autonomy lives <em>here</em>.`,p3tag:`the agent loop`,
+eqModel:`Model`,eqTools:`Tools`,eqLoop:`Loop`,eqAgent:`An Agent`,
+vsKick:`The key distinction`,vsTitle:`Chatbot vs. Agent`,vsIntro:`The single most useful comparison to hold in your head. Same underlying model — wildly different behaviour.`,
+botH4:`Plain Chatbot`,botBig:`Replies once, then stops.`,botLi1:`You ask, it answers in a single shot.`,botLi2:`Only knows what it was trained on.`,botLi3:`Can't check facts or take actions.`,botLi4:`If it's wrong, it stays wrong.`,botLi5:`You do the follow-up work.`,
+agH4:`AI Agent`,agBig:`Works the problem until it's solved.`,agLi1:`Breaks the goal into steps and plans.`,agLi2:`Reaches for live tools and real data.`,agLi3:`Sees the result of each action.`,agLi4:`Notices mistakes and self-corrects.`,agLi5:`Keeps looping until the job is done.`,
+loopKick:`The engine`,loopTitle:`The <em>agent loop</em>, one beat at a time`,loopIntro:`This little cycle is the whole trick. Click any stage on the ring, or press play and watch it turn. Each loop the agent gets a little closer to the goal.`,
+demoKick:`See it for real`,demoTitle:`Watch an agent <em>think</em>`,demoIntro:`Theory is fine, watching is better. Here's a real agent solving one small task. Press <b>Step</b> to advance and watch the loop from section 3 actually happen.`,demoTraceId:`agent-run · live trace`,demoPromptU:`User goal`,demoPromptQ:`“I'm flying to Paris tomorrow. Do I need to pack an umbrella?”`,
+buildKick:`Your turn`,buildTitle:`Build your own <em>agent</em>`,buildIntro:`Pick a goal, choose which tools your agent may use, then run it. Now the lesson: switch a tool <b>off</b> and run again — watch the agent get stuck. <b>An agent can only do what its tools allow.</b>`,ctl1:`Choose a goal`,ctl2:`Give it tools`,buildTraceId:`your-agent · live trace`,
+anaKick:`Under the hood`,anaTitle:`The anatomy of an agent`,anaIntro:`Beyond the three core parts, real agents add a few organs that make them reliable. Here's the full body.`,
+a1h3:`Goal &amp; Instructions`,a1p:`What you want done, plus a system prompt setting the agent's role, rules, and personality. The agent's job description.`,a1syn:`the brief`,
+a2h3:`Reasoning Model`,a2p:`The LLM that does the thinking and chooses each action. Better models plan further ahead and recover from mistakes more gracefully.`,a2syn:`the brain`,
+a3h3:`Tools / Functions`,a3p:`The verbs available to the agent — search, code, calculate, call an API. The model picks one, fills the inputs, and receives the output.`,a3syn:`the hands`,
+a4h3:`Memory &amp; Context`,a4p:`A running record of everything tried and learned so far. Short-term lives in the conversation; long-term can be saved to files or a database.`,a4syn:`the notebook`,
+a5h3:`The Orchestration Loop`,a5p:`The code that keeps calling the model, runs whichever tool it asks for, feeds the result back, and repeats — the heartbeat that turns thinking into doing.`,a5syn:`the engine`,
+a6h3:`A Stopping Rule`,a6p:`How the agent knows it's finished: the goal is met, a step limit is hit, or a human is asked to confirm. Without this, it would loop forever.`,a6syn:`the brakes`,
+gloKick:`Decoder ring`,gloTitle:`The words people throw around`,gloIntro:`Every term you'll hear in an article about agents, in plain English.`,
+t1dt:`LLM`,t1pron:`large language model`,t1dd:`The AI that predicts text and does the reasoning — the <b>brain</b> of the agent. Examples: Claude, GPT.`,
+t2dt:`Tool calling`,t2pron:`function calling`,t2dd:`When the model, instead of replying to you, outputs a request to run a specific function with specific inputs. The <b>single most important agent skill</b>.`,
+t3dt:`ReAct`,t3pron:`reason + act`,t3dd:`The classic pattern of alternating between <b>reasoning</b> out loud and <b>taking an action</b>. Basically the loop in section 3, given a name.`,
+t4dt:`Context window`,t4pron:`working memory`,t4dd:`How much text the model can “see” at once — goal, history, and tool results all share this space. Fill it up and older details fall out.`,
+t5dt:`Autonomy`,t5pron:`self-direction`,t5dd:`How many steps the agent takes on its own before needing a human. More autonomy = more power, but also more room to go wrong.`,
+t6dt:`Multi-agent`,t6pron:`a team of agents`,t6dd:`Several specialised agents working together — one plans, others execute — like a small company instead of a single worker.`,
+t7dt:`MCP`,t7pron:`model context protocol`,t7dd:`A standard plug for connecting agents to tools and data sources, so any agent can use any compatible tool. Think USB, but for AI.`,
+t8dt:`Hallucination`,t8pron:`confident guessing`,t8dd:`When the model makes something up. Tools fight this by letting the agent <b>look things up</b> instead of guessing — exactly what you saw in the demo.`,
+takeKick:`Carry this with you`,takeH2:`If you remember one thing: an agent is a model in a <em>loop</em>, holding tools.`,takeP:`That's the whole idea. Everything else — memory, multi-agent teams, fancy protocols — is detail layered on top of think → act → observe, repeat.`,recap1:`<b>Model</b> · the brain`,recap2:`<b>Tools</b> · the hands`,recap3:`<b>Loop</b> · the autonomy`,recap4:`<b>Goal</b> · the destination`,
+footer:`Made to make agents make sense · Share it freely · <a href="#idea">back to top ↑</a>`,
+play:`Play loop`,pause:`Pause`,nextStage:`Next stage`,stageWord:`Stage`,step:`Step`,restart:`Restart`,goalMet:`Goal met`,runAgent:`Run agent`,running:`Running…`,clear:`Clear`,
+statIdle:`idle`,statRunning:`running`,statDone:`done`,statStuck:`stuck`,
+lblThink:`Think`,lblAct:`Act · tool call`,lblObserve:`Observe · result`,lblAnswer:`Final answer`,lblBlocked:`Blocked`,lblGoal:`Goal`,
+callingTool:`Calling the %1 tool…`,toolAnswered:`The tool answered.`,blockedMsg:`I planned to use the <b>%1</b> tool here — but it isn't switched on. Without it I can't take this step, so I have to stop.`,
+statusOk:`Goal met. The agent looped think → act → observe with the tools you gave it, then answered.`,statusBlocked:`Agent stuck. It had the right plan but was missing a tool. Switch it on and run again — same brain, brand-new ability.`,
+placeholder:`Configure your agent on the left, then press <b>Run agent</b>.`,demoNoteDefault:`Notice: it never guessed. It looked things up, read the answer, then reasoned.`,demoNoteStep:`Step %1 of %2 — keep going.`,demoNoteDone:`One loop and a bit: think → act → observe → think → answer. That's an agent.`,
+toolNames:{search:`Web search`,weather:`Weather`,calc:`Calculator`,calendar:`Calendar`,email:`Send email`,file:`Save file`},
+loop:[
+{title:`Think`,role:`The model reasons`,desc:`The agent looks at the goal and everything it has learned so far, then reasons about the single best next step — not the whole solution, just <em>what to do next</em>.`,ex:`<b>Example:</b> “The user wants to know if they need an umbrella in Paris. First I should find the weather there. I'll use the weather tool.”`},
+{title:`Act`,role:`The model uses a tool`,desc:`Having decided, the agent calls a tool by name and hands it the inputs it chose. This is the moment thinking turns into <em>doing</em> something in the real world.`,ex:`<b>Example:</b> calls <span style="color:var(--color-amber)">get_weather(city: "Paris", day: "tomorrow")</span> — and waits for the answer.`},
+{title:`Observe`,role:`The world answers back`,desc:`The tool returns a result and the agent reads it. Crucially, this new fact gets added to its memory, so the next round of thinking is better informed.`,ex:`<b>Example:</b> the tool returns <span style="color:var(--color-green)">{ rain: "80% chance", high: "14°C" }</span>. Now the agent actually knows.`},
+{title:`Decide`,role:`Done, or go again?`,desc:`The agent asks: is the goal met? If yes, it writes the final answer and stops. If not, it loops back to <em>Think</em> with its new knowledge and takes another step.`,ex:`<b>Example:</b> “80% rain — enough to answer. Goal met. I'll tell them to pack the umbrella.” → loop ends.`}
+],
+trace:[
+{cls:`think`,lbl:`Think`,txt:`The user is travelling to Paris tomorrow and wants to know about an umbrella. I don't actually know tomorrow's weather — I should look it up rather than guess.`},
+{cls:`act`,lbl:`Act · tool call`,txt:`Calling the weather service.`,tool:`<span class="fn">get_weather</span>(<span class="arg">city</span>: "Paris", <span class="arg">day</span>: "tomorrow")`},
+{cls:`observe`,lbl:`Observe · result`,txt:`The tool answered.`,tool:`<span class="ret">→ { condition: "rain", chance: 80%, high: 14°C }</span>`},
+{cls:`think`,lbl:`Think`,txt:`80% chance of rain is high. That clearly means an umbrella is worth packing. I have everything I need — no more tools required.`},
+{cls:`answer`,lbl:`Final answer`,txt:`Yes — pack the umbrella. Paris has an 80% chance of rain tomorrow with a high of 14°C, so it'll be wet and cool. A light jacket wouldn't hurt either.`}
+],
+goals:[
+{id:`paris`,icon:`cloudRain`,label:`Check Paris weather &amp; email me if I need an umbrella`,plain:`Check tomorrow's weather in Paris and email me if I should pack an umbrella.`,steps:[
+{think:`I don't know tomorrow's weather — I must look it up, not guess. I'll use the weather tool.`,tool:`weather`,act:`<span class="fn">get_weather</span>(<span class="arg">city</span>:"Paris", <span class="arg">day</span>:"tomorrow")`,obs:`<span class="ret">→ { rain: 80%, high: 14°C }</span>`},
+{think:`80% rain is high — worth a heads-up. I'll email the reminder.`,tool:`email`,act:`<span class="fn">send_email</span>(<span class="arg">to</span>:"you", <span class="arg">body</span>:"Pack an umbrella")`,obs:`<span class="ret">→ { status: "sent" }</span>`}
+],done:`Checked Paris (80% rain, 14°C) and <b>emailed you</b> a reminder to pack an umbrella.`},
+{id:`tip`,icon:`euro`,label:`Split a €240 dinner bill 3 ways with an 18% tip`,plain:`Work out an 18% tip on a €240 bill, split 3 ways.`,steps:[
+{think:`This is pure arithmetic — no live data needed. The calculator is the right tool.`,tool:`calc`,act:`<span class="fn">calculator</span>("240 × 1.18 ÷ 3")`,obs:`<span class="ret">→ 94.40</span>`}
+],done:`Each person pays <b>€94.40</b> — that's €240 plus an 18% tip, split three ways.`},
+{id:`pizza`,icon:`utensils`,label:`Find a great pizza place &amp; book Friday 8pm dinner`,plain:`Find a well-rated pizza place and put dinner on my calendar for Friday 8pm.`,steps:[
+{think:`Finding a good spot means checking live reviews — that's a web search.`,tool:`search`,act:`<span class="fn">web_search</span>("best pizza near me")`,obs:`<span class="ret">→ { top: "Da Marco — 4.7/5" }</span>`},
+{think:`Now I'll put it on the calendar so it isn't forgotten.`,tool:`calendar`,act:`<span class="fn">calendar.add</span>("Dinner @ Da Marco", "Fri 20:00")`,obs:`<span class="ret">→ { event: created }</span>`}
+],done:`Found <b>Da Marco (4.7/5)</b> and added dinner to your calendar for <b>Friday 8pm</b>.`},
+{id:`research`,icon:`flask`,label:`Research AI-agent news &amp; save a 1-line summary`,plain:`Research the latest AI-agent news and save me a one-line summary.`,steps:[
+{think:`News changes daily — I need a live web search for what's current.`,tool:`search`,act:`<span class="fn">web_search</span>("latest AI agents news 2026")`,obs:`<span class="ret">→ { 3 articles found }</span>`},
+{think:`I'll condense it and write the summary to a file for you.`,tool:`file`,act:`<span class="fn">save_file</span>("summary.txt", "…")`,obs:`<span class="ret">→ { saved }</span>`}
+],done:`Saved <b>summary.txt</b> — “Agents are moving from flashy demos into everyday production tools.”`}
+]
+},
+sq:{
+navBrand:`AGJENTË · UDHËZUES`,navIdea:`Ideja`,navVersus:`Bot vs Agjent`,navLoop:`Cikli`,navWatch:`Shikoje`,navBuild:`Ndërto`,navGlossary:`Fjalori`,
+heroKick:`Një udhëzues interaktiv`,heroH1:`Si punojnë<br/><em>agjentët</em> e AI`,heroLede:`Një chatbot <b>përgjigjet</b>. Një agjent <b>vepron</b> — planifikon, përdor mjete reale, shikon çfarë ndodhi dhe provon sërish derisa puna të kryhet. Kjo faqe e zbërthen atë, ngadalë dhe vizualisht, derisa të kuptohet.`,heroMeta1:`Asnjë term pa shpjegim`,heroMeta2:`Dy demo live`,heroMeta3:`Bërë për t'u ndarë`,scrollHint:`Lëviz për të filluar`,
+nodeThink:`Mendo`,nodeAct:`Vepro`,nodeObserve:`Vëzhgo`,nodeDecide:`Vendos`,heroCore1:`cikli`,heroCore2:`i`,heroCore3:`agjentit`,loopCen1:`derisa`,loopCen2:`qëllimi`,loopCen3:`arrihet`,subReason:`arsyeto`,subTool:`përdor mjet`,subResult:`lexo rezultatin`,subDone:`gati?`,
+ideaKick:`Ideja thelbësore`,ideaTitle:`Një agjent është tri gjëra që punojnë <em>bashkë</em>`,ideaIntro:`Hiqe bujën dhe çdo agjent AI është e njëjta recetë: një tru për të menduar, duar për të vepruar, dhe një cikël që e lë të vazhdojë vetë. Kalo me kursor mbi secilin modul.`,
+p1ix:`PJESA 01`,p1h3:`Modeli`,p1p:`Një model i madh gjuhësor është motori i arsyetimit. Lexon situatën, vendos çfarë të bëjë më pas dhe e shkruan planin me fjalë. Por vetëm, ai mund vetëm të <em>flasë</em> — nuk mund ta prekë botën.`,p1tag:`truri · LLM-ja`,
+p2ix:`PJESA 02`,p2h3:`Mjetet`,p2p:`Mjetet janë veprime reale që modeli lejohet t'i bëjë: të kërkojë në web, të ekzekutojë kod, të pyesë një bazë të dhënash, të dërgojë një email. Secili është një funksion që modeli mund ta thërrasë me emër dhe të marrë një rezultat.`,p2tag:`duart · funksionet`,
+p3ix:`PJESA 03`,p3h3:`Cikli`,p3p:`Ngjitësi magjik. Në vend që të përgjigjet një herë, agjenti ekzekuton një cikël — mendo, vepro, vëzhgo — vazhdimisht, duke ushqyer çdo rezultat sërish, derisa qëllimi të arrihet. Autonomia jeton <em>këtu</em>.`,p3tag:`cikli i agjentit`,
+eqModel:`Modeli`,eqTools:`Mjetet`,eqLoop:`Cikli`,eqAgent:`Një Agjent`,
+vsKick:`Dallimi kyç`,vsTitle:`Chatbot vs. Agjent`,vsIntro:`Krahasimi më i dobishëm që mund të mbash në mend. I njëjti model në thelb — sjellje krejt e ndryshme.`,
+botH4:`Chatbot i thjeshtë`,botBig:`Përgjigjet një herë, pastaj ndalon.`,botLi1:`Ti pyet, ai përgjigjet me një të shtënë.`,botLi2:`Di vetëm atë për të cilën është trajnuar.`,botLi3:`Nuk mund të verifikojë fakte apo të veprojë.`,botLi4:`Nëse gabon, mbetet gabim.`,botLi5:`Punën pasuese e bën ti.`,
+agH4:`Agjent AI`,agBig:`E punon problemin derisa të zgjidhet.`,agLi1:`E ndan qëllimin në hapa dhe planifikon.`,agLi2:`Përdor mjete live dhe të dhëna reale.`,agLi3:`Sheh rezultatin e çdo veprimi.`,agLi4:`Vëren gabimet dhe e korrigjon veten.`,agLi5:`Vazhdon ciklin derisa puna të kryhet.`,
+loopKick:`Motori`,loopTitle:`Cikli i <em>agjentit</em>, hap pas hapi`,loopIntro:`Ky cikël i vogël është i gjithë sekreti. Kliko çdo fazë në unazë, ose shtyp luaj dhe shikoje si rrotullohet. Me çdo cikël agjenti afrohet pak më shumë te qëllimi.`,
+demoKick:`Shikoje për të vërtetë`,demoTitle:`Shiko një agjent të <em>mendojë</em>`,demoIntro:`Teoria është mirë, por të shohësh është më mirë. Ja një agjent real që zgjidh një detyrë të vogël. Shtyp <b>Hap</b> për të vazhduar dhe shiko ciklin nga seksioni 3 duke ndodhur vërtet.`,demoTraceId:`agent-run · gjurmë live`,demoPromptU:`Qëllimi i përdoruesit`,demoPromptQ:`“Po fluturoj për Paris nesër. A duhet të marr ombrellë?”`,
+buildKick:`Radha jote`,buildTitle:`Ndërto <em>agjentin</em> tënd`,buildIntro:`Zgjidh një qëllim, zgjidh cilat mjete mund t'i përdorë agjenti, pastaj ekzekutoje. Tani mësimi: fike një mjet <b>off</b> dhe ekzekuto sërish — shiko si ngec agjenti. <b>Një agjent mund të bëjë vetëm atë që ia lejojnë mjetet.</b>`,ctl1:`Zgjidh një qëllim`,ctl2:`Jepi mjete`,buildTraceId:`agjenti-yt · gjurmë live`,
+anaKick:`Nën kapak`,anaTitle:`Anatomia e një agjenti`,anaIntro:`Përtej tri pjesëve thelbësore, agjentët realë shtojnë disa organe që i bëjnë të besueshëm. Ja trupi i plotë.`,
+a1h3:`Qëllimi &amp; Udhëzimet`,a1p:`Çfarë do të bëhet, plus një prompt sistemi që cakton rolin, rregullat dhe personalitetin e agjentit. Përshkrimi i punës së agjentit.`,a1syn:`detyra`,
+a2h3:`Modeli arsyetues`,a2p:`LLM-ja që mendon dhe zgjedh çdo veprim. Modelet më të mira planifikojnë më larg dhe rikuperohen nga gabimet me elegancë.`,a2syn:`truri`,
+a3h3:`Mjetet / Funksionet`,a3p:`Foljet në dispozicion të agjentit — kërko, kodo, llogarit, thirr një API. Modeli zgjedh një, plotëson të dhënat dhe merr rezultatin.`,a3syn:`duart`,
+a4h3:`Kujtesa &amp; Konteksti`,a4p:`Një regjistër i vazhdueshëm i gjithçkaje të provuar e të mësuar deri tani. Afatshkurtra jeton në bisedë; afatgjata mund të ruhet në skedarë ose bazë të dhënash.`,a4syn:`blloku i shënimeve`,
+a5h3:`Cikli i orkestrimit`,a5p:`Kodi që vazhdon të thërrasë modelin, ekzekuton mjetin që kërkon, kthen rezultatin dhe përsërit — rrahja e zemrës që e kthen të menduarit në veprim.`,a5syn:`motori`,
+a6h3:`Një rregull ndalimi`,a6p:`Si e di agjenti që mbaroi: qëllimi u arrit, u arrit kufiri i hapave, ose i kërkohet një njeriu të konfirmojë. Pa këtë, do të ciklonte përgjithmonë.`,a6syn:`frenat`,
+gloKick:`Çelësi i deshifrimit`,gloTitle:`Fjalët që hidhen rëndom`,gloIntro:`Çdo term që do të dëgjosh në një artikull për agjentët, thjesht.`,
+t1dt:`LLM`,t1pron:`model i madh gjuhësor`,t1dd:`AI që parashikon tekstin dhe bën arsyetimin — <b>truri</b> i agjentit. Shembuj: Claude, GPT.`,
+t2dt:`Thirrje mjeti`,t2pron:`thirrje funksioni`,t2dd:`Kur modeli, në vend që të të përgjigjet, nxjerr një kërkesë për të ekzekutuar një funksion specifik me të dhëna specifike. <b>Aftësia më e rëndësishme e një agjenti</b>.`,
+t3dt:`ReAct`,t3pron:`arsyeto + vepro`,t3dd:`Modeli klasik i alternimit mes <b>arsyetimit</b> me zë dhe <b>ndërmarrjes së një veprimi</b>. Në thelb cikli i seksionit 3, me një emër.`,
+t4dt:`Dritarja e kontekstit`,t4pron:`kujtesa e punës`,t4dd:`Sa tekst mund të “shohë” modeli njëherësh — qëllimi, historia dhe rezultatet e mjeteve e ndajnë këtë hapësirë. Mbushe dhe detajet e vjetra bien jashtë.`,
+t5dt:`Autonomia`,t5pron:`vetëdrejtim`,t5dd:`Sa hapa bën agjenti vetë para se t'i duhet një njeri. Më shumë autonomi = më shumë fuqi, por edhe më shumë hapësirë për të gabuar.`,
+t6dt:`Multi-agjent`,t6pron:`një ekip agjentësh`,t6dd:`Disa agjentë të specializuar që punojnë bashkë — njëri planifikon, të tjerët ekzekutojnë — si një kompani e vogël në vend të një punëtori të vetëm.`,
+t7dt:`MCP`,t7pron:`protokolli i kontekstit të modelit`,t7dd:`Një prizë standarde për të lidhur agjentët me mjete dhe burime të dhënash, që çdo agjent të përdorë çdo mjet të përputhshëm. Mendo USB, por për AI.`,
+t8dt:`Halucinacion`,t8pron:`hamendësim me vetëbesim`,t8dd:`Kur modeli shpik diçka. Mjetet e luftojnë këtë duke e lënë agjentin <b>të kërkojë</b> në vend që të hamendësojë — pikërisht ç'pe te demo.`,
+takeKick:`Mbaje këtë me vete`,takeH2:`Nëse mban mend një gjë: një agjent është një model në një <em>cikël</em>, që mban mjete.`,takeP:`Kjo është e gjithë ideja. Çdo gjë tjetër — kujtesa, ekipet shumë-agjentëshe, protokollet e sofistikuara — është detaj i shtresuar mbi mendo → vepro → vëzhgo, përsërit.`,recap1:`<b>Modeli</b> · truri`,recap2:`<b>Mjetet</b> · duart`,recap3:`<b>Cikli</b> · autonomia`,recap4:`<b>Qëllimi</b> · destinacioni`,
+footer:`Bërë që agjentët të kenë kuptim · Ndaje lirisht · <a href="#idea">kthehu lart ↑</a>`,
+play:`Luaj ciklin`,pause:`Ndalo`,nextStage:`Faza tjetër`,stageWord:`Faza`,step:`Hap`,restart:`Rifillo`,goalMet:`U arrit`,runAgent:`Ekzekuto`,running:`Duke punuar…`,clear:`Pastro`,
+statIdle:`në pritje`,statRunning:`në punë`,statDone:`gati`,statStuck:`i ngecur`,
+lblThink:`Mendo`,lblAct:`Vepro · thirrje mjeti`,lblObserve:`Vëzhgo · rezultat`,lblAnswer:`Përgjigja përfundimtare`,lblBlocked:`I bllokuar`,lblGoal:`Qëllimi`,
+callingTool:`Po thërres mjetin %1…`,toolAnswered:`Mjeti u përgjigj.`,blockedMsg:`Planifikova të përdor mjetin <b>%1</b> këtu — por nuk është i ndezur. Pa të nuk mund ta bëj këtë hap, prandaj duhet të ndalem.`,
+statusOk:`Qëllimi u arrit. Agjenti bëri ciklin mendo → vepro → vëzhgo me mjetet që i dhe, pastaj u përgjigj.`,statusBlocked:`Agjenti ngeci. Kishte planin e duhur por i mungonte një mjet. Ndize dhe ekzekuto sërish — i njëjti tru, aftësi krejt e re.`,
+placeholder:`Konfiguroje agjentin majtas, pastaj shtyp <b>Ekzekuto</b>.`,demoNoteDefault:`Vëre: nuk hamendësoi kurrë. Kërkoi informacionin, lexoi përgjigjen, pastaj arsyetoi.`,demoNoteStep:`Hapi %1 nga %2 — vazhdo.`,demoNoteDone:`Një cikël e ca: mendo → vepro → vëzhgo → mendo → përgjigju. Ky është një agjent.`,
+toolNames:{search:`Kërkim web`,weather:`Moti`,calc:`Llogaritës`,calendar:`Kalendar`,email:`Dërgo email`,file:`Ruaj skedar`},
+loop:[
+{title:`Mendo`,role:`Modeli arsyeton`,desc:`Agjenti shikon qëllimin dhe gjithçka që ka mësuar deri tani, pastaj arsyeton për hapin e vetëm më të mirë pasues — jo gjithë zgjidhjen, vetëm <em>çfarë të bëjë më pas</em>.`,ex:`<b>Shembull:</b> “Përdoruesi do të dijë nëse i duhet ombrellë në Paris. Së pari duhet të gjej motin atje. Do të përdor mjetin e motit.”`},
+{title:`Vepro`,role:`Modeli përdor një mjet`,desc:`Pasi vendos, agjenti thërret një mjet me emër dhe i jep të dhënat që zgjodhi. Ky është çasti kur të menduarit kthehet në <em>të vepruar</em> diçka në botën reale.`,ex:`<b>Shembull:</b> thërret <span style="color:var(--color-amber)">get_weather(city: "Paris", day: "tomorrow")</span> — dhe pret përgjigjen.`},
+{title:`Vëzhgo`,role:`Bota përgjigjet`,desc:`Mjeti kthen një rezultat dhe agjenti e lexon. Më e rëndësishmja, ky fakt i ri i shtohet kujtesës, kështu që raundi tjetër i të menduarit është më i informuar.`,ex:`<b>Shembull:</b> mjeti kthen <span style="color:var(--color-green)">{ rain: "80% chance", high: "14°C" }</span>. Tani agjenti vërtet e di.`},
+{title:`Vendos`,role:`Gati, apo sërish?`,desc:`Agjenti pyet: a u arrit qëllimi? Nëse po, shkruan përgjigjen përfundimtare dhe ndalon. Nëse jo, kthehet te <em>Mendo</em> me njohurinë e re dhe bën një hap tjetër.`,ex:`<b>Shembull:</b> “80% shi — mjafton për t'u përgjigjur. Qëllimi u arrit. Do t'u them të marrin ombrellën.” → cikli mbaron.`}
+],
+trace:[
+{cls:`think`,lbl:`Mendo`,txt:`Përdoruesi po udhëton për Paris nesër dhe do të dijë për ombrellën. Në fakt nuk e di motin e nesërm — më mirë ta kërkoj sesa të hamendësoj.`},
+{cls:`act`,lbl:`Vepro · thirrje mjeti`,txt:`Po thërres shërbimin e motit.`,tool:`<span class="fn">get_weather</span>(<span class="arg">city</span>: "Paris", <span class="arg">day</span>: "tomorrow")`},
+{cls:`observe`,lbl:`Vëzhgo · rezultat`,txt:`Mjeti u përgjigj.`,tool:`<span class="ret">→ { condition: "rain", chance: 80%, high: 14°C }</span>`},
+{cls:`think`,lbl:`Mendo`,txt:`80% shans për shi është lartë. Kjo qartë do të thotë se ia vlen të marrësh ombrellë. Kam gjithçka që më duhet — s'duhen më mjete.`},
+{cls:`answer`,lbl:`Përgjigja përfundimtare`,txt:`Po — merre ombrellën. Parisi ka 80% shans për shi nesër me maksimum 14°C, pra do të jetë i lagësht dhe i freskët. Edhe një xhaketë e hollë s'do të dëmtonte.`}
+],
+goals:[
+{id:`paris`,icon:`cloudRain`,label:`Kontrollo motin e Parisit &amp; më dërgo email nëse më duhet ombrellë`,plain:`Kontrollo motin e nesërm në Paris dhe më dërgo email nëse duhet të marr ombrellë.`,steps:[
+{think:`Nuk e di motin e nesërm — duhet ta kërkoj, jo të hamendësoj. Do të përdor mjetin e motit.`,tool:`weather`,act:`<span class="fn">get_weather</span>(<span class="arg">city</span>:"Paris", <span class="arg">day</span>:"tomorrow")`,obs:`<span class="ret">→ { rain: 80%, high: 14°C }</span>`},
+{think:`80% shi është lartë — ia vlen një paralajmërim. Do të dërgoj kujtesën me email.`,tool:`email`,act:`<span class="fn">send_email</span>(<span class="arg">to</span>:"you", <span class="arg">body</span>:"Pack an umbrella")`,obs:`<span class="ret">→ { status: "sent" }</span>`}
+],done:`Kontrollova Parisin (80% shi, 14°C) dhe <b>të dërgova email</b> një kujtesë për të marrë ombrellë.`},
+{id:`tip`,icon:`euro`,label:`Ndaj faturën €240 të darkës në 3 me 18% bakshish`,plain:`Llogarit 18% bakshish mbi faturën €240, ndarë në 3.`,steps:[
+{think:`Kjo është aritmetikë e pastër — s'duhen të dhëna live. Llogaritësi është mjeti i duhur.`,tool:`calc`,act:`<span class="fn">calculator</span>("240 × 1.18 ÷ 3")`,obs:`<span class="ret">→ 94.40</span>`}
+],done:`Secili paguan <b>€94.40</b> — kjo është €240 plus 18% bakshish, ndarë në tre.`},
+{id:`pizza`,icon:`utensils`,label:`Gjej një piceri të mirë &amp; rezervo darkë të premten 20:00`,plain:`Gjej një piceri me vlerësim të mirë dhe vendos darkën në kalendar të premten në 20:00.`,steps:[
+{think:`Të gjesh një vend të mirë do të thotë të kontrollosh vlerësime live — kjo është kërkim web.`,tool:`search`,act:`<span class="fn">web_search</span>("best pizza near me")`,obs:`<span class="ret">→ { top: "Da Marco — 4.7/5" }</span>`},
+{think:`Tani do ta vendos në kalendar që të mos harrohet.`,tool:`calendar`,act:`<span class="fn">calendar.add</span>("Dinner @ Da Marco", "Fri 20:00")`,obs:`<span class="ret">→ { event: created }</span>`}
+],done:`Gjeta <b>Da Marco (4.7/5)</b> dhe shtova darkën në kalendarin tënd për <b>të premten 20:00</b>.`},
+{id:`research`,icon:`flask`,label:`Hulumto lajmet për agjentë AI &amp; ruaj një përmbledhje 1-rreshtore`,plain:`Hulumto lajmet më të fundit për agjentë AI dhe ruaj një përmbledhje njërreshtore.`,steps:[
+{think:`Lajmet ndryshojnë çdo ditë — më duhet një kërkim web live për gjendjen aktuale.`,tool:`search`,act:`<span class="fn">web_search</span>("latest AI agents news 2026")`,obs:`<span class="ret">→ { 3 articles found }</span>`},
+{think:`Do ta përmbledh dhe do ta shkruaj përmbledhjen në një skedar për ty.`,tool:`file`,act:`<span class="fn">save_file</span>("summary.txt", "…")`,obs:`<span class="ret">→ { saved }</span>`}
+],done:`Ruajta <b>summary.txt</b> — “Agjentët po kalojnë nga demo vezulluese në mjete prodhimi të përditshme.”`}
+]
+}
+};
+let LANG=localStorage.getItem('lang');
+if(LANG!=='sq'&&LANG!=='en')LANG=((navigator.language||'').toLowerCase().startsWith('sq'))?'sq':'en';
+
 /* ---------- the agent loop ---------- */
-const LOOP=[
-  {title:"Think", role:"The model reasons",
-   desc:"The agent looks at the goal and everything it has learned so far, then reasons about the single best next step — not the whole solution, just <em>what to do next</em>.",
-   ex:"<b>Example:</b> “The user wants to know if they need an umbrella in Paris. First I should find the weather there. I'll use the weather tool.”"},
-  {title:"Act", role:"The model uses a tool",
-   desc:"Having decided, the agent calls a tool by name and hands it the inputs it chose. This is the moment thinking turns into <em>doing</em> something in the real world.",
-   ex:"<b>Example:</b> calls <span style='color:var(--color-amber)'>get_weather(city: \"Paris\", day: \"tomorrow\")</span> — and waits for the answer."},
-  {title:"Observe", role:"The world answers back",
-   desc:"The tool returns a result and the agent reads it. Crucially, this new fact gets added to its memory, so the next round of thinking is better informed.",
-   ex:"<b>Example:</b> the tool returns <span style='color:var(--color-green)'>{ rain: \"80% chance\", high: \"14°C\" }</span>. Now the agent actually knows."},
-  {title:"Decide", role:"Done, or go again?",
-   desc:"The agent asks: is the goal met? If yes, it writes the final answer and stops. If not, it loops back to <em>Think</em> with its new knowledge and takes another step.",
-   ex:"<b>Example:</b> “80% rain — enough to answer. Goal met. I'll tell them to pack the umbrella.” → loop ends."}
-];
 let lpStep=0,lpTimer=null;
 const lpTag=document.getElementById('lpTag'),lpTitle=document.getElementById('lpTitle'),
   lpRole=document.getElementById('lpRole'),lpDesc=document.getElementById('lpDesc'),
   lpEx=document.getElementById('lpEx'),lpDots=document.getElementById('lpDots').children,
   lpNodes=document.querySelectorAll('.loop-node-hit'),lpArcs=[0,1,2,3].map(i=>document.getElementById('arc'+i));
 function renderLoop(i){
-  const s=LOOP[i];
-  lpTag.textContent='Stage 0'+(i+1)+' / 04';
+  const L=T[LANG],s=L.loop[i];
+  lpTag.textContent=L.stageWord+' 0'+(i+1)+' / 04';
   lpTitle.textContent=s.title; lpRole.textContent=s.role;
   lpDesc.innerHTML=s.desc; lpEx.innerHTML=s.ex;
   lpNodes.forEach((n,k)=>{
@@ -752,112 +894,64 @@ function renderLoop(i){
   lpArcs.forEach((a,k)=>a.classList.toggle('live',k===i));
   [...lpDots].forEach((d,k)=>d.classList.toggle('on',k===i));
 }
-function lpGo(i){lpStep=(i+LOOP.length)%LOOP.length;renderLoop(lpStep);}
+function lpGo(i){lpStep=(i+4)%4;renderLoop(lpStep);}
 lpNodes.forEach(n=>n.addEventListener('click',()=>{stopLp();lpGo(+n.dataset.step);}));
 document.getElementById('lpNext').addEventListener('click',()=>{stopLp();lpGo(lpStep+1);});
-function stopLp(){if(lpTimer){clearInterval(lpTimer);lpTimer=null;document.getElementById('lpPlay').innerHTML=icon('play')+'Play loop';}}
+function stopLp(){if(lpTimer){clearInterval(lpTimer);lpTimer=null;document.getElementById('lpPlay').innerHTML=icon('play')+T[LANG].play;}}
 document.getElementById('lpPlay').addEventListener('click',function(){
   if(lpTimer){stopLp();return;}
-  this.innerHTML=icon('pause')+'Pause';
+  this.innerHTML=icon('pause')+T[LANG].pause;
   lpTimer=setInterval(()=>lpGo(lpStep+1),2100);
 });
-document.getElementById('lpPlay').innerHTML=icon('play')+'Play loop';
-document.getElementById('lpNext').innerHTML='Next stage'+icon('arrowRight');
-renderLoop(0);
 
 /* ---------- watch it think (demo) ---------- */
-const TRACE=[
-  {cls:'think',lbl:'Think',txt:'The user is travelling to Paris tomorrow and wants to know about an umbrella. I don\'t actually know tomorrow\'s weather — I should look it up rather than guess.'},
-  {cls:'act',lbl:'Act · tool call',txt:'Calling the weather service.',tool:'<span class="fn">get_weather</span>(<span class="arg">city</span>: "Paris", <span class="arg">day</span>: "tomorrow")'},
-  {cls:'observe',lbl:'Observe · result',txt:'The tool answered.',tool:'<span class="ret">→ { condition: "rain", chance: 80%, high: 14°C }</span>'},
-  {cls:'think',lbl:'Think',txt:'80% chance of rain is high. That clearly means an umbrella is worth packing. I have everything I need — no more tools required.'},
-  {cls:'answer',lbl:'Final answer',txt:'Yes — pack the umbrella. Paris has an 80% chance of rain tomorrow with a high of 14°C, so it\'ll be wet and cool. A light jacket wouldn\'t hurt either.'}
-];
 const demoBody=document.getElementById('demoBody'),demoNote=document.getElementById('demoNote'),demoStat=document.getElementById('demoStat');
 let demoIdx=0;
 function demoStep(){
-  if(demoIdx>=TRACE.length)return;
-  const t=TRACE[demoIdx],div=document.createElement('div');
+  const L=T[LANG];
+  if(demoIdx>=L.trace.length)return;
+  const t=L.trace[demoIdx],div=document.createElement('div');
   div.className='turn';
   div.innerHTML='<span class="lbl '+t.cls+'">'+t.lbl+'</span><div class="txt">'+t.txt+'</div>'+(t.tool?'<div class="tool">'+t.tool+'</div>':'');
   demoBody.appendChild(div); demoIdx++;
   const b=document.getElementById('demoStep');
-  if(demoIdx>=TRACE.length){
-    b.innerHTML=icon('check')+'Goal met'; b.disabled=true;
-    demoStat.textContent='done'; demoStat.style.color='var(--color-green)';
-    demoNote.textContent='One loop and a bit: think → act → observe → think → answer. That\'s an agent.';
-  } else { demoNote.textContent='Step '+demoIdx+' of '+TRACE.length+' — keep going.'; }
+  if(demoIdx>=L.trace.length){
+    b.innerHTML=icon('check')+L.goalMet; b.disabled=true;
+    demoStat.textContent=L.statDone; demoStat.style.color='var(--color-green)';
+    demoNote.textContent=L.demoNoteDone;
+  } else { demoNote.textContent=L.demoNoteStep.replace('%1',demoIdx).replace('%2',L.trace.length); }
 }
 function demoReset(){
+  const L=T[LANG];
   demoBody.innerHTML=''; demoIdx=0;
-  const b=document.getElementById('demoStep'); b.innerHTML='Step'+icon('arrowRight'); b.disabled=false;
-  demoStat.textContent='running'; demoStat.style.color='';
-  demoNote.textContent='Notice: it never guessed. It looked things up, read the answer, then reasoned.';
+  const b=document.getElementById('demoStep'); b.innerHTML=L.step+icon('arrowRight'); b.disabled=false;
+  document.getElementById('demoReset').innerHTML=icon('rotate')+L.restart;
+  demoStat.textContent=L.statRunning; demoStat.style.color='';
+  demoNote.textContent=L.demoNoteDefault;
+  demoStep();
 }
 document.getElementById('demoStep').addEventListener('click',demoStep);
 document.getElementById('demoReset').addEventListener('click',demoReset);
-document.getElementById('demoStep').innerHTML='Step'+icon('arrowRight');
-document.getElementById('demoReset').innerHTML=icon('rotate')+'Restart';
-demoStep();
 
 /* ---------- build your own agent ---------- */
 const BUILD_TOOLS=[
-  {key:'search',icon:'search',name:'Web search'},
-  {key:'weather',icon:'cloudRain',name:'Weather'},
-  {key:'calc',icon:'calculator',name:'Calculator'},
-  {key:'calendar',icon:'calendar',name:'Calendar'},
-  {key:'email',icon:'mail',name:'Send email'},
-  {key:'file',icon:'fileText',name:'Save file'}
-];
-const BUILD_GOALS=[
-  {id:'paris',icon:'cloudRain',label:'Check Paris weather &amp; email me if I need an umbrella',
-   plain:'Check tomorrow\'s weather in Paris and email me if I should pack an umbrella.',
-   steps:[
-     {think:"I don't know tomorrow's weather — I must look it up, not guess. I'll use the weather tool.",tool:'weather',
-      act:'<span class="fn">get_weather</span>(<span class="arg">city</span>:"Paris", <span class="arg">day</span>:"tomorrow")',obs:'<span class="ret">→ { rain: 80%, high: 14°C }</span>'},
-     {think:"80% rain is high — worth a heads-up. I'll email the reminder.",tool:'email',
-      act:'<span class="fn">send_email</span>(<span class="arg">to</span>:"you", <span class="arg">body</span>:"Pack an umbrella")',obs:'<span class="ret">→ { status: "sent" }</span>'}
-   ],
-   done:"Checked Paris (80% rain, 14°C) and <b>emailed you</b> a reminder to pack an umbrella."},
-
-  {id:'tip',icon:'euro',label:'Split a €240 dinner bill 3 ways with an 18% tip',
-   plain:'Work out an 18% tip on a €240 bill, split 3 ways.',
-   steps:[
-     {think:"This is pure arithmetic — no live data needed. The calculator is the right tool.",tool:'calc',
-      act:'<span class="fn">calculator</span>("240 × 1.18 ÷ 3")',obs:'<span class="ret">→ 94.40</span>'}
-   ],
-   done:"Each person pays <b>€94.40</b> — that's €240 plus an 18% tip, split three ways."},
-
-  {id:'pizza',icon:'utensils',label:'Find a great pizza place &amp; book Friday 8pm dinner',
-   plain:'Find a well-rated pizza place and put dinner on my calendar for Friday 8pm.',
-   steps:[
-     {think:"Finding a good spot means checking live reviews — that's a web search.",tool:'search',
-      act:'<span class="fn">web_search</span>("best pizza near me")',obs:'<span class="ret">→ { top: "Da Marco — 4.7/5" }</span>'},
-     {think:"Now I'll put it on the calendar so it isn't forgotten.",tool:'calendar',
-      act:'<span class="fn">calendar.add</span>("Dinner @ Da Marco", "Fri 20:00")',obs:'<span class="ret">→ { event: created }</span>'}
-   ],
-   done:"Found <b>Da Marco (4.7/5)</b> and added dinner to your calendar for <b>Friday 8pm</b>."},
-
-  {id:'research',icon:'flask',label:'Research AI-agent news &amp; save a 1-line summary',
-   plain:'Research the latest AI-agent news and save me a one-line summary.',
-   steps:[
-     {think:"News changes daily — I need a live web search for what's current.",tool:'search',
-      act:'<span class="fn">web_search</span>("latest AI agents news 2026")',obs:'<span class="ret">→ { 3 articles found }</span>'},
-     {think:"I'll condense it and write the summary to a file for you.",tool:'file',
-      act:'<span class="fn">save_file</span>("summary.txt", "…")',obs:'<span class="ret">→ { saved }</span>'}
-   ],
-   done:"Saved <b>summary.txt</b> — “Agents are moving from flashy demos into everyday production tools.”"}
+  {key:'search',icon:'search'},
+  {key:'weather',icon:'cloudRain'},
+  {key:'calc',icon:'calculator'},
+  {key:'calendar',icon:'calendar'},
+  {key:'email',icon:'mail'},
+  {key:'file',icon:'fileText'}
 ];
 let bSel='paris',bEnabled=new Set(BUILD_TOOLS.map(t=>t.key)),bRunning=false;
 const goalList=document.getElementById('goalList'),toolGrid=document.getElementById('toolGrid'),
   buildBody=document.getElementById('buildBody'),buildStatus=document.getElementById('buildStatus'),
   buildRunBtn=document.getElementById('buildRun'),buildStat=document.getElementById('buildStat');
-const PLACEHOLDER='<div class="turn" style="opacity:1;transform:none"><div class="txt">'+icon('arrowRight')+' Configure your agent on the left, then press <b>Run agent</b>.</div></div>';
-function bToolName(k){const t=BUILD_TOOLS.find(x=>x.key===k);return t?t.name:k;}
+function curGoals(){return T[LANG].goals;}
+function bToolName(k){return T[LANG].toolNames[k]||k;}
 function bSleep(ms){return new Promise(r=>setTimeout(r,ms));}
 function renderGoalList(){
   goalList.innerHTML='';
-  BUILD_GOALS.forEach(g=>{
+  curGoals().forEach(g=>{
     const b=document.createElement('button');
     b.className='goal-chip'+(g.id===bSel?' sel':'');
     b.innerHTML='<span class="gi">'+icon(g.icon)+'</span><span>'+g.label+'</span>';
@@ -870,7 +964,7 @@ function renderToolGrid(){
   BUILD_TOOLS.forEach(t=>{
     const on=bEnabled.has(t.key),b=document.createElement('button');
     b.className='tool-chip'+(on?' on':'');
-    b.innerHTML='<span class="ic">'+icon(t.icon)+'</span>'+t.name+'<span class="sw">'+(on?'ON':'OFF')+'</span>';
+    b.innerHTML='<span class="ic">'+icon(t.icon)+'</span>'+bToolName(t.key)+'<span class="sw">'+(on?'ON':'OFF')+'</span>';
     b.onclick=()=>{if(bRunning)return;on?bEnabled.delete(t.key):bEnabled.add(t.key);renderToolGrid();};
     toolGrid.appendChild(b);
   });
@@ -880,47 +974,64 @@ function bAppend(cls,lbl,txt,tool){
   d.innerHTML='<span class="lbl '+cls+'">'+lbl+'</span><div class="txt">'+txt+'</div>'+(tool?'<div class="tool">'+tool+'</div>':'');
   buildBody.appendChild(d);
 }
-function bResetOut(){buildBody.innerHTML=PLACEHOLDER;buildStatus.className='build-status';buildStatus.innerHTML='';buildStat.textContent='idle';buildStat.style.color='var(--color-ink-faint)';}
+function bResetOut(){const L=T[LANG];buildBody.innerHTML='<div class="turn" style="opacity:1;transform:none"><div class="txt">'+icon('arrowRight')+' '+L.placeholder+'</div></div>';buildStatus.className='build-status';buildStatus.innerHTML='';buildStat.textContent=L.statIdle;buildStat.style.color='var(--color-ink-faint)';}
 function bStatus(kind,txt){buildStatus.className='build-status show '+kind;buildStatus.innerHTML=txt;}
 async function runBuild(){
   if(bRunning)return;
-  const goal=BUILD_GOALS.find(g=>g.id===bSel);if(!goal)return;
+  const L=T[LANG],goal=curGoals().find(g=>g.id===bSel);if(!goal)return;
   bRunning=true;
-  buildRunBtn.innerHTML=icon('loader','spin')+'Running…';buildRunBtn.disabled=true;
+  buildRunBtn.innerHTML=icon('loader','spin')+L.running;buildRunBtn.disabled=true;
   buildBody.innerHTML='';buildStatus.className='build-status';
-  buildStat.textContent='running';buildStat.style.color='var(--color-amber)';
-  bAppend('plan','Goal',goal.plain);
+  buildStat.textContent=L.statRunning;buildStat.style.color='var(--color-amber)';
+  bAppend('plan',L.lblGoal,goal.plain);
   await bSleep(650);
   let blocked=false;
   for(const step of goal.steps){
-    bAppend('think','Think',step.think);
+    bAppend('think',L.lblThink,step.think);
     await bSleep(950);
     if(bEnabled.has(step.tool)){
-      bAppend('act','Act · tool call','Calling the '+bToolName(step.tool)+' tool…',step.act);
+      bAppend('act',L.lblAct,L.callingTool.replace('%1',bToolName(step.tool)),step.act);
       await bSleep(850);
-      bAppend('observe','Observe · result','The tool answered.',step.obs);
+      bAppend('observe',L.lblObserve,L.toolAnswered,step.obs);
       await bSleep(850);
     } else {
-      bAppend('error','Blocked','I planned to use the <b>'+bToolName(step.tool)+'</b> tool here — but it isn\'t switched on. Without it I can\'t take this step, so I have to stop.');
+      bAppend('error',L.lblBlocked,L.blockedMsg.replace('%1',bToolName(step.tool)));
       blocked=true;break;
     }
   }
   if(blocked){
-    buildStat.textContent='stuck';buildStat.style.color='var(--color-danger)';
-    bStatus('blocked',icon('ban')+' Agent stuck. It had the right plan but was missing a tool. Switch it on and run again — same brain, brand-new ability.');
+    buildStat.textContent=L.statStuck;buildStat.style.color='var(--color-danger)';
+    bStatus('blocked',icon('ban')+' '+L.statusBlocked);
   } else {
     await bSleep(300);
-    bAppend('answer','Final answer',goal.done);
-    buildStat.textContent='done';buildStat.style.color='var(--color-green)';
-    bStatus('ok',icon('check')+' Goal met. The agent looped think → act → observe with the tools you gave it, then answered.');
+    bAppend('answer',L.lblAnswer,goal.done);
+    buildStat.textContent=L.statDone;buildStat.style.color='var(--color-green)';
+    bStatus('ok',icon('check')+' '+L.statusOk);
   }
-  buildRunBtn.innerHTML=icon('play')+'Run agent';buildRunBtn.disabled=false;bRunning=false;
+  buildRunBtn.innerHTML=icon('play')+L.runAgent;buildRunBtn.disabled=false;bRunning=false;
 }
 buildRunBtn.addEventListener('click',runBuild);
 document.getElementById('buildReset').addEventListener('click',()=>{if(!bRunning)bResetOut();});
-buildRunBtn.innerHTML=icon('play')+'Run agent';
-document.getElementById('buildReset').innerHTML=icon('rotate')+'Clear';
-renderGoalList();renderToolGrid();bResetOut();
+
+/* ---------- language switch ---------- */
+function applyLang(l){
+  LANG=l; try{localStorage.setItem('lang',l);}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=T[l][el.dataset.t]; if(v!=null)el.innerHTML=v;});
+  document.querySelectorAll('[data-tt]').forEach(el=>{const v=T[l][el.dataset.tt]; if(v!=null)el.textContent=v;});
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  // re-render dynamic widgets in the new language
+  stopLp();
+  document.getElementById('lpPlay').innerHTML=icon('play')+T[l].play;
+  document.getElementById('lpNext').innerHTML=T[l].nextStage+icon('arrowRight');
+  renderLoop(lpStep);
+  demoReset();
+  buildRunBtn.innerHTML=icon('play')+T[l].runAgent;
+  document.getElementById('buildReset').innerHTML=icon('rotate')+T[l].clear;
+  renderGoalList(); renderToolGrid(); bResetOut();
+}
+document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+applyLang(LANG);
 </script>
 </body>
 </html>
