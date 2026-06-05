@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How AI Agents Work — An Interactive Field Guide</title>
+<meta name="description" content="A clear, visual, interactive explanation of how AI agents actually work: the model, the tools, and the loop that ties them together." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Hanken+Grotesk:ital,wght@0,300..800;1,400..600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+/* Hallmark · macrostructure: Workbench · genre: atmospheric · theme: Midnight (dark navy · grotesque display · cyan accent ~215) · nav: N5 floating pill · footer: Ft5 statement · tone: technical · anchor hue: cyan 215 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R4 V5 */
+
+/* ============ TOKENS (locked) ============ */
+:root{
+  /* paper band — dark */
+  --color-paper:    oklch(17% 0.022 256);
+  --color-paper-2:  oklch(20.5% 0.024 256);
+  --color-paper-3:  oklch(25% 0.026 256);
+  --color-ink:      oklch(96% 0.008 250);
+  --color-ink-soft: oklch(76% 0.018 255);
+  --color-ink-faint:oklch(58% 0.02 255);
+  --color-line:     oklch(31% 0.026 256);
+  --color-line-soft:oklch(25% 0.022 256);
+
+  --color-accent:       oklch(76% 0.13 214);  /* Think / primary */
+  --color-accent-press: oklch(68% 0.14 218);
+  --color-amber:        oklch(81% 0.13 73);   /* Act */
+  --color-green:        oklch(80% 0.14 162);  /* Observe / success */
+  --color-danger:       oklch(70% 0.18 26);   /* Blocked / error */
+  --color-on-accent:    oklch(17% 0.02 256);
+
+  /* type */
+  --font-display:"Bricolage Grotesque","Hanken Grotesk",sans-serif;
+  --font-body:"Hanken Grotesk",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+
+  --text-xs:12px; --text-sm:14px; --text-base:18px; --text-lg:21px; --text-xl:25px;
+  --text-2xl:31px; --text-3xl:clamp(32px,4.6vw,46px); --text-4xl:clamp(42px,6vw,62px);
+  --text-display:clamp(50px,9.2vw,116px);
+
+  /* space — 4pt */
+  --space-xs:4px; --space-sm:8px; --space-md:16px; --space-lg:24px;
+  --space-xl:40px; --space-2xl:64px; --space-3xl:104px;
+
+  /* motion */
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --ease-in:cubic-bezier(.4,0,1,1);
+  --ease-in-out:cubic-bezier(.65,0,.35,1);
+  --dur-1:.16s; --dur-2:.3s; --dur-3:.6s;
+
+  --radius:4px; --radius-lg:10px; --radius-pill:999px;
+  --rule:1px solid var(--color-line);
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{
+  background:var(--color-paper);
+  color:var(--color-ink);
+  font-family:var(--font-body);
+  font-size:var(--text-base);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  /* blueprint grid texture */
+  background-image:
+    linear-gradient(var(--color-line-soft) 1px,transparent 1px),
+    linear-gradient(90deg,var(--color-line-soft) 1px,transparent 1px);
+  background-size:60px 60px;
+  background-position:center top;
+}
+/* fade the grid so it reads as atmosphere, not a table */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 0%,transparent 0%,var(--color-paper) 78%);
+}
+::selection{background:var(--color-accent);color:var(--color-on-accent)}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px;border-radius:2px}
+
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;font-style:normal;line-height:1.02;letter-spacing:-.02em;overflow-wrap:anywhere;min-width:0}
+.mono{font-family:var(--font-mono)}
+em{font-style:normal;color:var(--color-accent)} /* roman emphasis — no italic headers */
+p em, .body em{font-style:italic;color:inherit}   /* italic only inside running body copy */
+
+.wrap{max-width:1140px;margin:0 auto;padding:0 var(--space-lg)}
+
+/* mono kicker (module label) — stacked above headings, never tag-left */
+.kick{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent);display:inline-flex;align-items:center;gap:9px;margin-bottom:var(--space-md)}
+.kick::before{content:"";width:22px;height:1px;background:var(--color-accent)}
+
+/* ============ NAV — N5 floating pill ============ */
+nav{
+  position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:100;
+  display:flex;align-items:center;gap:var(--space-lg);
+  padding:9px 10px 9px 20px;
+  background:color-mix(in oklch,var(--color-paper-2) 86%,transparent);
+  backdrop-filter:blur(14px);
+  border:var(--rule);border-radius:var(--radius-pill);
+  box-shadow:0 12px 40px -16px rgba(0,0,0,.7);
+  max-width:calc(100vw - 28px);
+}
+nav .brand{font-family:var(--font-mono);font-size:var(--text-xs);font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:9px;white-space:nowrap}
+nav .live{width:8px;height:8px;border-radius:50%;background:var(--color-green);box-shadow:0 0 0 0 color-mix(in oklch,var(--color-green) 60%,transparent);animation:ping 2.6s var(--ease-out) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in oklch,var(--color-green) 55%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+nav .links{display:flex;gap:var(--space-md);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+nav .links a{color:var(--color-ink-soft);text-decoration:none;padding:7px 11px;border-radius:var(--radius-pill);transition:color var(--dur-1) var(--ease-out),background var(--dur-1) var(--ease-out);white-space:nowrap}
+nav .links a:hover{color:var(--color-ink);background:var(--color-paper-3)}
+@media(max-width:860px){nav .links{display:none}nav{padding:10px 18px}}
+
+/* ============ HERO ============ */
+header.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--space-2xl);align-items:center;width:100%}
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}}
+.hero h1{font-size:var(--text-display);font-weight:440;letter-spacing:-.035em}
+.hero h1 em{color:var(--color-accent)}
+.hero .lede{max-width:46ch;margin-top:var(--space-lg);font-size:var(--text-xl);color:var(--color-ink-soft);line-height:1.5}
+.hero .lede b{color:var(--color-ink);font-weight:600}
+.hero .meta{margin-top:var(--space-xl);display:flex;gap:var(--space-sm);flex-wrap:wrap}
+.hero .meta span{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.04em;text-transform:uppercase;color:var(--color-ink-soft);border:var(--rule);border-radius:var(--radius-pill);padding:8px 14px}
+
+/* hero schematic */
+.schematic{position:relative;aspect-ratio:1;max-width:440px;margin-inline:auto;width:100%}
+.schematic svg{width:100%;height:auto;overflow:visible}
+.sch-loop{fill:none;stroke:var(--color-line);stroke-width:2}
+.sch-flow{fill:none;stroke:var(--color-accent);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:6 290;animation:flow 4.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-296}}
+.sch-node{fill:var(--color-paper-3);stroke:var(--color-line);stroke-width:1.5}
+.sch-node-lbl{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.04em;fill:var(--color-ink);text-transform:uppercase}
+.sch-core{fill:var(--color-paper-2);stroke:var(--color-accent);stroke-width:1.5}
+.sch-core-lbl{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;fill:var(--color-accent);text-transform:uppercase}
+
+.scroll-hint{position:absolute;bottom:30px;left:var(--space-lg);font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-ink-faint);display:flex;align-items:center;gap:12px}
+.scroll-hint .bar{width:42px;height:1px;background:var(--color-line);position:relative;overflow:hidden}
+.scroll-hint .bar::after{content:"";position:absolute;inset:0;background:var(--color-accent);animation:slide 2.4s var(--ease-in-out) infinite}
+@keyframes slide{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+
+/* ============ SECTION SCAFFOLD ============ */
+section{padding:var(--space-3xl) 0;position:relative}
+.sec-title{font-size:var(--text-3xl);font-weight:480;margin-bottom:var(--space-md);max-width:18ch}
+.sec-title em{color:var(--color-accent)}
+.sec-intro{max-width:62ch;color:var(--color-ink-soft);font-size:var(--text-lg)}
+.sec-intro b{color:var(--color-ink);font-weight:600}
+.rule{height:1px;background:var(--color-line);max-width:1140px;margin:0 auto}
+
+/* module corner label */
+.module{position:relative}
+
+/* ============ 01 · THREE PARTS ============ */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md);margin-top:var(--space-2xl)}
+@media(max-width:840px){.pillars{grid-template-columns:minmax(0,1fr)}}
+.pillar{background:var(--color-paper-2);border:var(--rule);border-radius:var(--radius-lg);padding:var(--space-lg);position:relative;overflow:hidden;transition:border-color var(--dur-2) var(--ease-out),transform var(--dur-2) var(--ease-out)}
+.pillar::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--bar,var(--color-accent));transform:scaleX(0);transform-origin:left;transition:transform var(--dur-2) var(--ease-out)}
+.pillar:hover{transform:translateY(-4px);border-color:color-mix(in oklch,var(--bar,var(--color-accent)) 55%,var(--color-line))}
+.pillar:hover::after{transform:scaleX(1)}
+.pillar.p1{--bar:var(--color-accent)} .pillar.p2{--bar:var(--color-amber)} .pillar.p3{--bar:var(--color-green)}
+.pillar .ix{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.1em;color:var(--bar,var(--color-accent))}
+.pillar .glyph{color:var(--bar,var(--color-accent));margin:var(--space-sm) 0 var(--space-md);display:flex;align-items:center;height:34px}
+.pillar .glyph svg{width:34px;height:34px;stroke-width:1.7}
+/* inline icon system (Lucide) */
+svg.ico{width:1em;height:1em;display:inline-block;vertical-align:-.125em;flex:0 0 auto}
+.pillar h3{font-size:var(--text-xl);margin-bottom:var(--space-sm)}
+.pillar p{font-size:var(--text-base);color:var(--color-ink-soft)}
+.pillar p em{font-style:italic;color:var(--color-ink)}
+.pillar .tag{margin-top:var(--space-md);display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border:var(--rule);border-radius:var(--radius-pill);color:var(--color-ink-soft)}
+
+.equation{margin-top:var(--space-xl);display:flex;align-items:center;justify-content:center;gap:var(--space-md);flex-wrap:wrap;
+  font-family:var(--font-display);font-size:var(--text-2xl);padding:var(--space-xl) var(--space-md);border-top:var(--rule);border-bottom:var(--rule)}
+.equation .e{padding:8px 18px;border-radius:var(--radius);font-weight:500}
+.equation .op{color:var(--color-ink-faint);font-weight:400}
+.equation .e.m{background:color-mix(in oklch,var(--color-accent) 16%,transparent);color:var(--color-accent)}
+.equation .e.t{background:color-mix(in oklch,var(--color-amber) 16%,transparent);color:var(--color-amber)}
+.equation .e.l{background:color-mix(in oklch,var(--color-green) 16%,transparent);color:var(--color-green)}
+.equation .e.a{background:var(--color-ink);color:var(--color-paper);font-family:var(--font-mono);font-size:.62em;letter-spacing:.08em;text-transform:uppercase}
+
+/* ============ 02 · BOT VS AGENT ============ */
+.versus{display:grid;grid-template-columns:1fr auto 1fr;margin-top:var(--space-2xl);align-items:stretch}
+@media(max-width:840px){.versus{grid-template-columns:minmax(0,1fr)}}
+.vcard{padding:var(--space-xl);border:var(--rule)}
+.vcard.bot{background:var(--color-paper-2);border-radius:var(--radius-lg) 0 0 var(--radius-lg)}
+.vcard.agent{background:linear-gradient(180deg,color-mix(in oklch,var(--color-accent) 12%,var(--color-paper-2)),var(--color-paper-2));border-radius:0 var(--radius-lg) var(--radius-lg) 0;border-left:none;border-color:color-mix(in oklch,var(--color-accent) 40%,var(--color-line))}
+@media(max-width:840px){.vcard.bot{border-radius:var(--radius-lg) var(--radius-lg) 0 0}.vcard.agent{border-radius:0 0 var(--radius-lg) var(--radius-lg);border-left:var(--rule);border-top:none;border-left-color:color-mix(in oklch,var(--color-accent) 40%,var(--color-line))}}
+.vcard h4{font-size:var(--text-xs);font-family:var(--font-mono);letter-spacing:.16em;text-transform:uppercase;margin-bottom:var(--space-sm)}
+.vcard.bot h4{color:var(--color-ink-faint)}
+.vcard.agent h4{color:var(--color-accent)}
+.vcard .big{font-size:var(--text-2xl);font-family:var(--font-display);font-weight:480;margin-bottom:var(--space-lg);line-height:1.06}
+.vcard ul{list-style:none}
+.vcard li{padding:13px 0;border-top:var(--rule);display:flex;gap:12px;font-size:var(--text-base);line-height:1.45;color:var(--color-ink-soft)}
+.vcard.agent li{color:var(--color-ink)}
+.vcard li .mk{font-family:var(--font-mono);flex:0 0 auto;font-weight:700}
+.vcard.bot li .mk{color:var(--color-ink-faint)}
+.vcard.agent li .mk{color:var(--color-accent)}
+.vs-pill{align-self:center;z-index:2;margin:0 -22px;background:var(--color-paper-3);color:var(--color-accent);font-family:var(--font-mono);font-weight:700;font-size:var(--text-xs);letter-spacing:.08em;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--color-accent)}
+@media(max-width:840px){.vs-pill{margin:-26px auto}}
+
+/* ============ 03 · THE LOOP ============ */
+#loop{background:var(--color-paper-2);border-top:var(--rule);border-bottom:var(--rule)}
+.loop-stage{display:grid;grid-template-columns:1.02fr .98fr;gap:var(--space-2xl);align-items:center;margin-top:var(--space-xl)}
+@media(max-width:900px){.loop-stage{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}}
+.loop-svg{width:100%;height:auto;overflow:visible;max-width:430px;margin-inline:auto;display:block}
+.loop-node-hit{cursor:pointer}
+.ln-circle{transition:fill var(--dur-2) var(--ease-out),r var(--dur-2) var(--ease-out)}
+.ln-label{font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:.04em;fill:var(--color-ink);text-transform:uppercase;pointer-events:none}
+.ln-sub{font-family:var(--font-body);font-size:12px;fill:var(--color-ink-soft);pointer-events:none}
+.loop-center-txt{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;fill:var(--color-ink-faint);text-transform:uppercase}
+.loop-arc{fill:none;stroke:var(--color-line);stroke-width:2.4;stroke-dasharray:5 7}
+.loop-arc.live{stroke:var(--color-accent);stroke-dasharray:none}
+
+.loop-panel{background:var(--color-paper);border:var(--rule);border-radius:var(--radius-lg);padding:var(--space-xl);min-height:360px}
+.loop-panel .step-tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-on-accent);background:var(--color-accent);display:inline-block;padding:5px 12px;border-radius:var(--radius)}
+.loop-panel h3{font-size:var(--text-3xl);margin:var(--space-md) 0 var(--space-xs)}
+.loop-panel .role{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent);margin-bottom:var(--space-md)}
+.loop-panel p{font-size:var(--text-lg);color:var(--color-ink)}
+.loop-panel p em{font-style:italic;color:var(--color-accent)}
+.loop-panel .ex{margin-top:var(--space-md);padding:var(--space-md);background:var(--color-paper-2);border-left:3px solid var(--color-amber);font-family:var(--font-mono);font-size:13.5px;line-height:1.6;color:var(--color-ink-soft);border-radius:0 var(--radius) var(--radius) 0}
+.loop-panel .ex b{color:var(--color-ink)}
+.loop-controls{display:flex;align-items:center;gap:var(--space-md);margin-top:var(--space-xl);padding-top:var(--space-lg);border-top:var(--rule);flex-wrap:wrap}
+.loop-progress{margin-left:auto;display:flex;gap:6px}
+.loop-progress i{width:8px;height:8px;border-radius:50%;background:var(--color-line);transition:background var(--dur-2) var(--ease-out)}
+.loop-progress i.on{background:var(--color-accent)}
+
+/* ============ buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:12px 20px;border:1.5px solid var(--color-accent);background:var(--color-accent);color:var(--color-on-accent);border-radius:var(--radius);cursor:pointer;transition:background var(--dur-1) var(--ease-out),transform var(--dur-1) var(--ease-out);white-space:nowrap;line-height:1}
+.btn .ico{width:14px;height:14px}
+.ico.spin{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn:hover{background:var(--color-accent-press);border-color:var(--color-accent-press)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--color-ink);border-color:var(--color-line)}
+.btn.ghost:hover{background:var(--color-paper-3);border-color:var(--color-ink-soft)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ============ trace panel (shared by demo + sandbox) — NO fake OS chrome ============ */
+.trace{background:var(--color-paper);border:var(--rule);border-radius:var(--radius-lg);overflow:hidden}
+.trace-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);padding:13px 20px;border-bottom:var(--rule);background:var(--color-paper-2)}
+.trace-head .id{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-ink-soft)}
+.trace-head .stat{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-green);display:inline-flex;align-items:center;gap:7px}
+.trace-head .stat::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--color-green)}
+.trace-prompt{padding:var(--space-lg) var(--space-lg);border-bottom:var(--rule)}
+.trace-prompt .u{font-family:var(--font-mono);color:var(--color-amber);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:7px}
+.trace-prompt .q{color:var(--color-ink);font-size:var(--text-lg);line-height:1.4}
+.trace-body{padding:var(--space-sm) var(--space-lg) var(--space-lg);min-height:300px;font-family:var(--font-mono);font-size:14px;line-height:1.55}
+
+.turn{padding:var(--space-md) 0;border-bottom:1px dashed var(--color-line);opacity:0;transform:translateY(8px);animation:rise var(--dur-2) var(--ease-out) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.turn:last-child{border-bottom:none}
+.turn .lbl{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:var(--radius);font-weight:700;margin-bottom:10px}
+.lbl.think{background:color-mix(in oklch,var(--color-accent) 18%,transparent);color:var(--color-accent)}
+.lbl.act{background:color-mix(in oklch,var(--color-amber) 18%,transparent);color:var(--color-amber)}
+.lbl.observe{background:color-mix(in oklch,var(--color-green) 18%,transparent);color:var(--color-green)}
+.lbl.answer{background:var(--color-accent);color:var(--color-on-accent)}
+.lbl.error{background:color-mix(in oklch,var(--color-danger) 22%,transparent);color:var(--color-danger)}
+.lbl.plan{background:var(--color-paper-3);color:var(--color-ink-soft)}
+.turn .txt{color:var(--color-ink-soft)}
+.turn .txt b{color:var(--color-ink)}
+.turn .tool{margin-top:9px;background:var(--color-paper-2);border:var(--rule);border-radius:var(--radius);padding:11px 14px;color:var(--color-ink-soft);overflow-x:auto}
+.turn .tool .fn{color:var(--color-amber)}
+.turn .tool .arg{color:var(--color-accent)}
+.turn .tool .ret{color:var(--color-green)}
+
+/* ============ 04 demo controls ============ */
+.demo-controls{display:flex;gap:var(--space-md);align-items:center;margin-top:var(--space-xl);flex-wrap:wrap}
+.demo-note{font-size:var(--text-sm);color:var(--color-ink-faint);font-style:italic}
+
+/* ============ 05 · BUILD SANDBOX ============ */
+#build{background:var(--color-paper-2);border-top:var(--rule);border-bottom:var(--rule)}
+.builder{display:grid;grid-template-columns:360px minmax(0,1fr);gap:var(--space-lg);margin-top:var(--space-xl);align-items:start}
+@media(max-width:900px){.builder{grid-template-columns:minmax(0,1fr)}}
+.build-controls{background:var(--color-paper);border:var(--rule);border-radius:var(--radius-lg);padding:var(--space-lg)}
+.ctl-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent);margin-bottom:var(--space-md);display:flex;align-items:center;gap:10px}
+.ctl-label .n{width:21px;height:21px;border-radius:50%;background:var(--color-accent);color:var(--color-on-accent);font-size:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-weight:700}
+.goal-list{display:flex;flex-direction:column;gap:9px;margin-bottom:var(--space-xl)}
+.goal-chip{display:flex;align-items:flex-start;gap:11px;text-align:left;font-family:var(--font-body);font-size:15px;line-height:1.35;padding:13px 15px;border:var(--rule);border-radius:var(--radius);background:var(--color-paper-2);cursor:pointer;transition:border-color var(--dur-1) var(--ease-out),background var(--dur-1) var(--ease-out);color:var(--color-ink-soft)}
+.goal-chip:hover{border-color:var(--color-ink-faint);color:var(--color-ink)}
+.goal-chip.sel{border-color:var(--color-accent);background:color-mix(in oklch,var(--color-accent) 12%,var(--color-paper-2));color:var(--color-ink)}
+.goal-chip .gi{flex:0 0 auto;display:inline-flex;color:var(--color-ink-faint);margin-top:1px}
+.goal-chip .gi svg{width:18px;height:18px}
+.goal-chip.sel .gi{color:var(--color-accent)}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:var(--space-lg)}
+.tool-chip{display:flex;align-items:center;gap:9px;padding:11px 12px;border:var(--rule);border-radius:var(--radius);background:var(--color-paper-2);cursor:pointer;transition:border-color var(--dur-1) var(--ease-out),background var(--dur-1) var(--ease-out);font-family:var(--font-mono);font-size:11.5px;font-weight:500;color:var(--color-ink-faint);user-select:none}
+.tool-chip .ic{display:inline-flex;color:var(--color-ink-faint);opacity:.6;transition:color var(--dur-1),opacity var(--dur-1)}
+.tool-chip .ic svg{width:17px;height:17px}
+.tool-chip.on{border-color:color-mix(in oklch,var(--color-green) 50%,var(--color-line));background:color-mix(in oklch,var(--color-green) 9%,var(--color-paper-2));color:var(--color-ink)}
+.tool-chip.on .ic{color:var(--color-green);opacity:1}
+.tool-chip .sw{margin-left:auto;font-size:9px;letter-spacing:.06em;color:var(--color-ink-faint)}
+.tool-chip.on .sw{color:var(--color-green);font-weight:700}
+.build-run{display:flex;gap:var(--space-sm);margin-top:var(--space-lg);padding-top:var(--space-lg);border-top:var(--rule)}
+.build-run .btn{flex:1;text-align:center;justify-content:center;display:flex}
+.build-status{margin-top:var(--space-md);padding:14px 18px;border-radius:var(--radius);font-family:var(--font-mono);font-size:13px;line-height:1.55;display:none}
+.build-status.show{display:block}
+.build-status.ok{background:color-mix(in oklch,var(--color-green) 12%,transparent);border:1px solid var(--color-green);color:var(--color-green)}
+.build-status.blocked{background:color-mix(in oklch,var(--color-danger) 12%,transparent);border:1px solid var(--color-danger);color:var(--color-danger)}
+.build-status .ico{width:14px;height:14px;vertical-align:-.18em;margin-right:4px}
+
+/* ============ 06 · ANATOMY ============ */
+.anatomy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-md);margin-top:var(--space-xl)}
+@media(max-width:760px){.anatomy{grid-template-columns:minmax(0,1fr)}}
+.acard{display:flex;gap:var(--space-lg);padding:var(--space-lg);border:var(--rule);border-radius:var(--radius-lg);background:var(--color-paper-2);transition:border-color var(--dur-2) var(--ease-out),transform var(--dur-2) var(--ease-out)}
+.acard:hover{border-color:var(--color-ink-faint);transform:translateY(-3px)}
+.acard .num{font-family:var(--font-display);font-size:42px;font-weight:600;color:var(--color-accent);line-height:.9;flex:0 0 auto}
+.acard h3{font-size:var(--text-lg);margin-bottom:6px}
+.acard p{font-size:15.5px;color:var(--color-ink-soft);line-height:1.5}
+.acard .syn{display:block;margin-top:9px;font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:var(--color-green);text-transform:uppercase}
+
+/* ============ 07 · GLOSSARY ============ */
+.glossary{margin-top:var(--space-xl);border-top:1.5px solid var(--color-line)}
+.term{border-bottom:var(--rule);padding:var(--space-lg) 0;display:grid;grid-template-columns:260px minmax(0,1fr);gap:var(--space-xl);align-items:baseline;transition:background var(--dur-1) var(--ease-out)}
+@media(max-width:720px){.term{grid-template-columns:minmax(0,1fr);gap:var(--space-xs)}}
+.term:hover{background:var(--color-paper-2)}
+.term dt{font-family:var(--font-display);font-size:var(--text-xl);font-weight:520}
+.term .pron{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:var(--color-accent);text-transform:uppercase;margin-top:5px}
+.term dd{font-size:var(--text-base);color:var(--color-ink-soft);line-height:1.55}
+.term dd b{color:var(--color-ink);font-weight:600}
+
+/* ============ 08 · TAKEAWAY / Ft5 statement ============ */
+.takeaway{text-align:center;padding:var(--space-3xl) 0;position:relative}
+.takeaway .kick{justify-content:center}
+.takeaway h2{font-size:var(--text-4xl);font-weight:460;max-width:20ch;margin:0 auto var(--space-lg);line-height:1.04}
+.takeaway h2 em{color:var(--color-accent)}
+.takeaway p{max-width:58ch;margin:0 auto;color:var(--color-ink-soft);font-size:var(--text-lg)}
+.takeaway .recap{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:var(--space-xl)}
+.takeaway .recap span{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;border:var(--rule);border-radius:var(--radius-pill);color:var(--color-ink-soft)}
+.takeaway .recap span b{color:var(--color-accent);font-weight:700}
+footer{padding:var(--space-xl) 0;text-align:center;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--color-ink-faint);text-transform:uppercase}
+footer a{color:var(--color-accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ============ reveal ============ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity var(--dur-3) var(--ease-out),transform var(--dur-3) var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+  html{scroll-behavior:auto}
+  .reveal{transition:opacity .12s linear;transform:none}
+  .sch-flow{stroke-dasharray:none;opacity:.55}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand"><span class="live"></span>AGENTS · FIELD GUIDE</div>
+  <div class="links">
+    <a href="#idea">Idea</a>
+    <a href="#versus">Bot vs Agent</a>
+    <a href="#loop">The Loop</a>
+    <a href="#demo">Watch It</a>
+    <a href="#build">Build One</a>
+    <a href="#glossary">Glossary</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kick">An interactive field guide</div>
+      <h1>How AI<br/><em>agents</em> work</h1>
+      <p class="lede">A chatbot <b>answers</b>. An agent <b>acts</b> — it plans, uses real tools, looks at what happened, and tries again until the job is done. This page takes that apart, slowly and visually, until it clicks.</p>
+      <div class="meta">
+        <span>No jargon left unexplained</span>
+        <span>Two live demos</span>
+        <span>Built to share</span>
+      </div>
+    </div>
+
+    <div class="schematic" aria-hidden="true">
+      <svg viewBox="0 0 360 360">
+        <!-- loop path -->
+        <rect class="sch-loop" x="70" y="70" width="220" height="220" rx="110"/>
+        <rect class="sch-flow" x="70" y="70" width="220" height="220" rx="110"/>
+        <!-- nodes -->
+        <g><circle class="sch-node" cx="180" cy="70" r="34"/><text class="sch-node-lbl" x="180" y="74" text-anchor="middle">Think</text></g>
+        <g><circle class="sch-node" cx="290" cy="180" r="34"/><text class="sch-node-lbl" x="290" y="184" text-anchor="middle">Act</text></g>
+        <g><circle class="sch-node" cx="180" cy="290" r="34"/><text class="sch-node-lbl" x="180" y="294" text-anchor="middle">Observe</text></g>
+        <g><circle class="sch-node" cx="70" cy="180" r="34"/><text class="sch-node-lbl" x="70" y="184" text-anchor="middle">Decide</text></g>
+        <!-- core -->
+        <circle class="sch-core" cx="180" cy="180" r="44"/>
+        <text class="sch-core-lbl" x="180" y="176" text-anchor="middle">the</text>
+        <text class="sch-core-lbl" x="180" y="190" text-anchor="middle">agent</text>
+        <text class="sch-core-lbl" x="180" y="204" text-anchor="middle">loop</text>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="bar"></span>Scroll to begin</div>
+</header>
+
+<div class="rule"></div>
+
+<!-- ============ 01 · THE IDEA ============ -->
+<section id="idea" class="wrap module">
+  <div class="reveal">
+    <div class="kick">The core idea</div>
+    <h2 class="sec-title">An agent is three things working <em>together</em></h2>
+    <p class="sec-intro">Strip away the hype and every AI agent is the same recipe: a brain to think, hands to do things, and a loop that lets it keep going on its own. Hover each module.</p>
+  </div>
+
+  <div class="pillars">
+    <div class="pillar p1 reveal">
+      <div class="ix">PART 01</div>
+      <div class="glyph" data-icon="cpu"></div>
+      <h3>The Model</h3>
+      <p>A large language model is the reasoning engine. It reads the situation, decides what to do next, and writes the plan in words. On its own, though, it can only <em>talk</em> — it can't touch the world.</p>
+      <span class="tag">the brain · the LLM</span>
+    </div>
+    <div class="pillar p2 reveal">
+      <div class="ix">PART 02</div>
+      <div class="glyph" data-icon="wrench"></div>
+      <h3>The Tools</h3>
+      <p>Tools are real actions the model is allowed to take: search the web, run code, query a database, send an email. Each one is a function the model can call by name and get a result back from.</p>
+      <span class="tag">the hands · functions</span>
+    </div>
+    <div class="pillar p3 reveal">
+      <div class="ix">PART 03</div>
+      <div class="glyph" data-icon="repeat"></div>
+      <h3>The Loop</h3>
+      <p>The magic glue. Instead of replying once, the agent runs a cycle — think, act, observe — over and over, feeding each result back in, until the goal is reached. Autonomy lives <em>here</em>.</p>
+      <span class="tag">the agent loop</span>
+    </div>
+  </div>
+
+  <div class="equation reveal">
+    <span class="e m">Model</span><span class="op">+</span>
+    <span class="e t">Tools</span><span class="op">+</span>
+    <span class="e l">Loop</span><span class="op">=</span>
+    <span class="e a">An Agent</span>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ 02 · BOT VS AGENT ============ -->
+<section id="versus" class="wrap module">
+  <div class="reveal">
+    <div class="kick">The key distinction</div>
+    <h2 class="sec-title">Chatbot vs. Agent</h2>
+    <p class="sec-intro">The single most useful comparison to hold in your head. Same underlying model — wildly different behaviour.</p>
+  </div>
+
+  <div class="versus reveal">
+    <div class="vcard bot">
+      <h4>Plain Chatbot</h4>
+      <div class="big">Replies once, then stops.</div>
+      <ul>
+        <li><span class="mk">—</span> You ask, it answers in a single shot.</li>
+        <li><span class="mk">—</span> Only knows what it was trained on.</li>
+        <li><span class="mk">—</span> Can't check facts or take actions.</li>
+        <li><span class="mk">—</span> If it's wrong, it stays wrong.</li>
+        <li><span class="mk">—</span> You do the follow-up work.</li>
+      </ul>
+    </div>
+    <div class="vs-pill">VS</div>
+    <div class="vcard agent">
+      <h4>AI Agent</h4>
+      <div class="big">Works the problem until it's solved.</div>
+      <ul>
+        <li><span class="mk">+</span> Breaks the goal into steps and plans.</li>
+        <li><span class="mk">+</span> Reaches for live tools and real data.</li>
+        <li><span class="mk">+</span> Sees the result of each action.</li>
+        <li><span class="mk">+</span> Notices mistakes and self-corrects.</li>
+        <li><span class="mk">+</span> Keeps looping until the job is done.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · THE LOOP ============ -->
+<section id="loop">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick">The engine</div>
+      <h2 class="sec-title">The <em>agent loop</em>, one beat at a time</h2>
+      <p class="sec-intro">This little cycle is the whole trick. Click any stage on the ring, or press play and watch it turn. Each loop the agent gets a little closer to the goal.</p>
+    </div>
+
+    <div class="loop-stage">
+      <div class="reveal">
+        <svg class="loop-svg" viewBox="0 0 420 420" role="img" aria-label="The agent loop: Think, Act, Observe, Decide">
+          <path id="arc0" class="loop-arc" d="M 210 92 A 118 118 0 0 1 312 210"/>
+          <path id="arc1" class="loop-arc" d="M 312 210 A 118 118 0 0 1 210 328"/>
+          <path id="arc2" class="loop-arc" d="M 210 328 A 118 118 0 0 1 108 210"/>
+          <path id="arc3" class="loop-arc" d="M 108 210 A 118 118 0 0 1 210 92"/>
+
+          <circle cx="210" cy="210" r="58" fill="var(--color-paper-2)" stroke="var(--color-line)" stroke-width="1.5"/>
+          <text x="210" y="200" text-anchor="middle" class="loop-center-txt">until</text>
+          <text x="210" y="216" text-anchor="middle" class="loop-center-txt">goal</text>
+          <text x="210" y="232" text-anchor="middle" class="loop-center-txt">met</text>
+
+          <g class="loop-node-hit" data-step="0">
+            <circle class="ln-circle" cx="210" cy="92" r="52" fill="var(--color-paper-3)" stroke="var(--color-line)" stroke-width="1.6"/>
+            <text x="210" y="88" text-anchor="middle" class="ln-label">Think</text>
+            <text x="210" y="106" text-anchor="middle" class="ln-sub">reason</text>
+          </g>
+          <g class="loop-node-hit" data-step="1">
+            <circle class="ln-circle" cx="312" cy="210" r="52" fill="var(--color-paper-3)" stroke="var(--color-line)" stroke-width="1.6"/>
+            <text x="312" y="206" text-anchor="middle" class="ln-label">Act</text>
+            <text x="312" y="224" text-anchor="middle" class="ln-sub">use a tool</text>
+          </g>
+          <g class="loop-node-hit" data-step="2">
+            <circle class="ln-circle" cx="210" cy="328" r="52" fill="var(--color-paper-3)" stroke="var(--color-line)" stroke-width="1.6"/>
+            <text x="210" y="324" text-anchor="middle" class="ln-label">Observe</text>
+            <text x="210" y="342" text-anchor="middle" class="ln-sub">read result</text>
+          </g>
+          <g class="loop-node-hit" data-step="3">
+            <circle class="ln-circle" cx="108" cy="210" r="52" fill="var(--color-paper-3)" stroke="var(--color-line)" stroke-width="1.6"/>
+            <text x="108" y="206" text-anchor="middle" class="ln-label">Decide</text>
+            <text x="108" y="224" text-anchor="middle" class="ln-sub">done?</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="loop-panel reveal">
+        <span class="step-tag" id="lpTag">Stage 01 / 04</span>
+        <h3 id="lpTitle">Think</h3>
+        <div class="role" id="lpRole">The model reasons</div>
+        <p id="lpDesc"></p>
+        <div class="ex" id="lpEx"></div>
+        <div class="loop-controls">
+          <button class="btn" id="lpPlay">Play loop</button>
+          <button class="btn ghost" id="lpNext">Next stage</button>
+          <div class="loop-progress" id="lpDots"><i class="on"></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ 04 · WATCH IT THINK ============ -->
+<section id="demo" class="wrap module">
+  <div class="reveal">
+    <div class="kick">See it for real</div>
+    <h2 class="sec-title">Watch an agent <em>think</em></h2>
+    <p class="sec-intro">Theory is fine, watching is better. Here's a real agent solving one small task. Press <b>Step</b> to advance and watch the loop from section 3 actually happen.</p>
+  </div>
+
+  <div class="trace reveal">
+    <div class="trace-head">
+      <span class="id">agent-run · live trace</span>
+      <span class="stat" id="demoStat">running</span>
+    </div>
+    <div class="trace-prompt">
+      <span class="u">User goal</span>
+      <span class="q">“I'm flying to Paris tomorrow. Do I need to pack an umbrella?”</span>
+    </div>
+    <div class="trace-body" id="demoBody"></div>
+  </div>
+
+  <div class="demo-controls reveal">
+    <button class="btn" id="demoStep">Step</button>
+    <button class="btn ghost" id="demoReset">Restart</button>
+    <span class="demo-note" id="demoNote">Notice: it never guessed. It looked things up, read the answer, then reasoned.</span>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ 05 · BUILD YOUR OWN ============ -->
+<section id="build">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick">Your turn</div>
+      <h2 class="sec-title">Build your own <em>agent</em></h2>
+      <p class="sec-intro">Pick a goal, choose which tools your agent may use, then run it. Now the lesson: switch a tool <b>off</b> and run again — watch the agent get stuck. <b>An agent can only do what its tools allow.</b></p>
+    </div>
+
+    <div class="builder reveal">
+      <div class="build-controls">
+        <div class="ctl-label"><span class="n">1</span> Choose a goal</div>
+        <div class="goal-list" id="goalList"></div>
+        <div class="ctl-label"><span class="n">2</span> Give it tools</div>
+        <div class="tool-grid" id="toolGrid"></div>
+        <div class="build-run">
+          <button class="btn" id="buildRun">Run agent</button>
+          <button class="btn ghost" id="buildReset">Clear</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="trace">
+          <div class="trace-head">
+            <span class="id">your-agent · live trace</span>
+            <span class="stat" id="buildStat">idle</span>
+          </div>
+          <div class="trace-body" id="buildBody"></div>
+        </div>
+        <div class="build-status" id="buildStatus"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ 06 · ANATOMY ============ -->
+<section id="anatomy" class="wrap module">
+  <div class="reveal">
+    <div class="kick">Under the hood</div>
+    <h2 class="sec-title">The anatomy of an agent</h2>
+    <p class="sec-intro">Beyond the three core parts, real agents add a few organs that make them reliable. Here's the full body.</p>
+  </div>
+
+  <div class="anatomy">
+    <div class="acard reveal"><div class="num">1</div><div>
+      <h3>Goal &amp; Instructions</h3>
+      <p>What you want done, plus a system prompt setting the agent's role, rules, and personality. The agent's job description.</p>
+      <span class="syn">the brief</span></div></div>
+    <div class="acard reveal"><div class="num">2</div><div>
+      <h3>Reasoning Model</h3>
+      <p>The LLM that does the thinking and chooses each action. Better models plan further ahead and recover from mistakes more gracefully.</p>
+      <span class="syn">the brain</span></div></div>
+    <div class="acard reveal"><div class="num">3</div><div>
+      <h3>Tools / Functions</h3>
+      <p>The verbs available to the agent — search, code, calculate, call an API. The model picks one, fills the inputs, and receives the output.</p>
+      <span class="syn">the hands</span></div></div>
+    <div class="acard reveal"><div class="num">4</div><div>
+      <h3>Memory &amp; Context</h3>
+      <p>A running record of everything tried and learned so far. Short-term lives in the conversation; long-term can be saved to files or a database.</p>
+      <span class="syn">the notebook</span></div></div>
+    <div class="acard reveal"><div class="num">5</div><div>
+      <h3>The Orchestration Loop</h3>
+      <p>The code that keeps calling the model, runs whichever tool it asks for, feeds the result back, and repeats — the heartbeat that turns thinking into doing.</p>
+      <span class="syn">the engine</span></div></div>
+    <div class="acard reveal"><div class="num">6</div><div>
+      <h3>A Stopping Rule</h3>
+      <p>How the agent knows it's finished: the goal is met, a step limit is hit, or a human is asked to confirm. Without this, it would loop forever.</p>
+      <span class="syn">the brakes</span></div></div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ 07 · GLOSSARY ============ -->
+<section id="glossary" class="wrap module">
+  <div class="reveal">
+    <div class="kick">Decoder ring</div>
+    <h2 class="sec-title">The words people throw around</h2>
+    <p class="sec-intro">Every term you'll hear in an article about agents, in plain English.</p>
+  </div>
+
+  <dl class="glossary">
+    <div class="term reveal"><dt>LLM<span class="pron">large language model</span></dt>
+      <dd>The AI that predicts text and does the reasoning — the <b>brain</b> of the agent. Examples: Claude, GPT.</dd></div>
+    <div class="term reveal"><dt>Tool calling<span class="pron">function calling</span></dt>
+      <dd>When the model, instead of replying to you, outputs a request to run a specific function with specific inputs. The <b>single most important agent skill</b>.</dd></div>
+    <div class="term reveal"><dt>ReAct<span class="pron">reason + act</span></dt>
+      <dd>The classic pattern of alternating between <b>reasoning</b> out loud and <b>taking an action</b>. Basically the loop in section 3, given a name.</dd></div>
+    <div class="term reveal"><dt>Context window<span class="pron">working memory</span></dt>
+      <dd>How much text the model can “see” at once — goal, history, and tool results all share this space. Fill it up and older details fall out.</dd></div>
+    <div class="term reveal"><dt>Autonomy<span class="pron">self-direction</span></dt>
+      <dd>How many steps the agent takes on its own before needing a human. More autonomy = more power, but also more room to go wrong.</dd></div>
+    <div class="term reveal"><dt>Multi-agent<span class="pron">a team of agents</span></dt>
+      <dd>Several specialised agents working together — one plans, others execute — like a small company instead of a single worker.</dd></div>
+    <div class="term reveal"><dt>MCP<span class="pron">model context protocol</span></dt>
+      <dd>A standard plug for connecting agents to tools and data sources, so any agent can use any compatible tool. Think USB, but for AI.</dd></div>
+    <div class="term reveal"><dt>Hallucination<span class="pron">confident guessing</span></dt>
+      <dd>When the model makes something up. Tools fight this by letting the agent <b>look things up</b> instead of guessing — exactly what you saw in the demo.</dd></div>
+  </dl>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ 08 · TAKEAWAY ============ -->
+<section class="takeaway wrap">
+  <div class="reveal">
+    <div class="kick">Carry this with you</div>
+    <h2>If you remember one thing: an agent is a model in a <em>loop</em>, holding tools.</h2>
+    <p>That's the whole idea. Everything else — memory, multi-agent teams, fancy protocols — is detail layered on top of think → act → observe, repeat.</p>
+    <div class="recap">
+      <span><b>Model</b> · the brain</span>
+      <span><b>Tools</b> · the hands</span>
+      <span><b>Loop</b> · the autonomy</span>
+      <span><b>Goal</b> · the destination</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made to make agents make sense · Share it freely · <a href="#idea">back to top ↑</a>
+</footer>
+
+<script>
+/* ---------- inline icons (Lucide, MIT) ---------- */
+const ICONS={
+  cpu:'<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>',
+  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  cloudRain:'<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>',
+  calculator:'<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+  calendar:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  fileText:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  euro:'<path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',
+  utensils:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  flask:'<path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/>',
+  play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+  pause:'<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>',
+  rotate:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  arrowRight:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  loader:'<path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/>',
+  ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>'
+};
+function icon(name,extra){return '<svg class="ico'+(extra?' '+extra:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||'')+'</svg>';}
+function injectIcons(){document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon);});}
+injectIcons();
+
+/* ---------- scroll reveal ---------- */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*0.07+'s';io.observe(el);});
+
+/* ---------- the agent loop ---------- */
+const LOOP=[
+  {title:"Think", role:"The model reasons",
+   desc:"The agent looks at the goal and everything it has learned so far, then reasons about the single best next step — not the whole solution, just <em>what to do next</em>.",
+   ex:"<b>Example:</b> “The user wants to know if they need an umbrella in Paris. First I should find the weather there. I'll use the weather tool.”"},
+  {title:"Act", role:"The model uses a tool",
+   desc:"Having decided, the agent calls a tool by name and hands it the inputs it chose. This is the moment thinking turns into <em>doing</em> something in the real world.",
+   ex:"<b>Example:</b> calls <span style='color:var(--color-amber)'>get_weather(city: \"Paris\", day: \"tomorrow\")</span> — and waits for the answer."},
+  {title:"Observe", role:"The world answers back",
+   desc:"The tool returns a result and the agent reads it. Crucially, this new fact gets added to its memory, so the next round of thinking is better informed.",
+   ex:"<b>Example:</b> the tool returns <span style='color:var(--color-green)'>{ rain: \"80% chance\", high: \"14°C\" }</span>. Now the agent actually knows."},
+  {title:"Decide", role:"Done, or go again?",
+   desc:"The agent asks: is the goal met? If yes, it writes the final answer and stops. If not, it loops back to <em>Think</em> with its new knowledge and takes another step.",
+   ex:"<b>Example:</b> “80% rain — enough to answer. Goal met. I'll tell them to pack the umbrella.” → loop ends."}
+];
+let lpStep=0,lpTimer=null;
+const lpTag=document.getElementById('lpTag'),lpTitle=document.getElementById('lpTitle'),
+  lpRole=document.getElementById('lpRole'),lpDesc=document.getElementById('lpDesc'),
+  lpEx=document.getElementById('lpEx'),lpDots=document.getElementById('lpDots').children,
+  lpNodes=document.querySelectorAll('.loop-node-hit'),lpArcs=[0,1,2,3].map(i=>document.getElementById('arc'+i));
+function renderLoop(i){
+  const s=LOOP[i];
+  lpTag.textContent='Stage 0'+(i+1)+' / 04';
+  lpTitle.textContent=s.title; lpRole.textContent=s.role;
+  lpDesc.innerHTML=s.desc; lpEx.innerHTML=s.ex;
+  lpNodes.forEach((n,k)=>{
+    const c=n.querySelector('.ln-circle'),active=k===i;
+    c.setAttribute('fill',active?'var(--color-accent)':'var(--color-paper-3)');
+    c.setAttribute('r',active?56:52);
+    n.querySelector('.ln-label').setAttribute('fill',active?'var(--color-on-accent)':'var(--color-ink)');
+    n.querySelector('.ln-sub').setAttribute('fill',active?'var(--color-on-accent)':'var(--color-ink-soft)');
+  });
+  lpArcs.forEach((a,k)=>a.classList.toggle('live',k===i));
+  [...lpDots].forEach((d,k)=>d.classList.toggle('on',k===i));
+}
+function lpGo(i){lpStep=(i+LOOP.length)%LOOP.length;renderLoop(lpStep);}
+lpNodes.forEach(n=>n.addEventListener('click',()=>{stopLp();lpGo(+n.dataset.step);}));
+document.getElementById('lpNext').addEventListener('click',()=>{stopLp();lpGo(lpStep+1);});
+function stopLp(){if(lpTimer){clearInterval(lpTimer);lpTimer=null;document.getElementById('lpPlay').innerHTML=icon('play')+'Play loop';}}
+document.getElementById('lpPlay').addEventListener('click',function(){
+  if(lpTimer){stopLp();return;}
+  this.innerHTML=icon('pause')+'Pause';
+  lpTimer=setInterval(()=>lpGo(lpStep+1),2100);
+});
+document.getElementById('lpPlay').innerHTML=icon('play')+'Play loop';
+document.getElementById('lpNext').innerHTML='Next stage'+icon('arrowRight');
+renderLoop(0);
+
+/* ---------- watch it think (demo) ---------- */
+const TRACE=[
+  {cls:'think',lbl:'Think',txt:'The user is travelling to Paris tomorrow and wants to know about an umbrella. I don\'t actually know tomorrow\'s weather — I should look it up rather than guess.'},
+  {cls:'act',lbl:'Act · tool call',txt:'Calling the weather service.',tool:'<span class="fn">get_weather</span>(<span class="arg">city</span>: "Paris", <span class="arg">day</span>: "tomorrow")'},
+  {cls:'observe',lbl:'Observe · result',txt:'The tool answered.',tool:'<span class="ret">→ { condition: "rain", chance: 80%, high: 14°C }</span>'},
+  {cls:'think',lbl:'Think',txt:'80% chance of rain is high. That clearly means an umbrella is worth packing. I have everything I need — no more tools required.'},
+  {cls:'answer',lbl:'Final answer',txt:'Yes — pack the umbrella. Paris has an 80% chance of rain tomorrow with a high of 14°C, so it\'ll be wet and cool. A light jacket wouldn\'t hurt either.'}
+];
+const demoBody=document.getElementById('demoBody'),demoNote=document.getElementById('demoNote'),demoStat=document.getElementById('demoStat');
+let demoIdx=0;
+function demoStep(){
+  if(demoIdx>=TRACE.length)return;
+  const t=TRACE[demoIdx],div=document.createElement('div');
+  div.className='turn';
+  div.innerHTML='<span class="lbl '+t.cls+'">'+t.lbl+'</span><div class="txt">'+t.txt+'</div>'+(t.tool?'<div class="tool">'+t.tool+'</div>':'');
+  demoBody.appendChild(div); demoIdx++;
+  const b=document.getElementById('demoStep');
+  if(demoIdx>=TRACE.length){
+    b.innerHTML=icon('check')+'Goal met'; b.disabled=true;
+    demoStat.textContent='done'; demoStat.style.color='var(--color-green)';
+    demoNote.textContent='One loop and a bit: think → act → observe → think → answer. That\'s an agent.';
+  } else { demoNote.textContent='Step '+demoIdx+' of '+TRACE.length+' — keep going.'; }
+}
+function demoReset(){
+  demoBody.innerHTML=''; demoIdx=0;
+  const b=document.getElementById('demoStep'); b.innerHTML='Step'+icon('arrowRight'); b.disabled=false;
+  demoStat.textContent='running'; demoStat.style.color='';
+  demoNote.textContent='Notice: it never guessed. It looked things up, read the answer, then reasoned.';
+}
+document.getElementById('demoStep').addEventListener('click',demoStep);
+document.getElementById('demoReset').addEventListener('click',demoReset);
+document.getElementById('demoStep').innerHTML='Step'+icon('arrowRight');
+document.getElementById('demoReset').innerHTML=icon('rotate')+'Restart';
+demoStep();
+
+/* ---------- build your own agent ---------- */
+const BUILD_TOOLS=[
+  {key:'search',icon:'search',name:'Web search'},
+  {key:'weather',icon:'cloudRain',name:'Weather'},
+  {key:'calc',icon:'calculator',name:'Calculator'},
+  {key:'calendar',icon:'calendar',name:'Calendar'},
+  {key:'email',icon:'mail',name:'Send email'},
+  {key:'file',icon:'fileText',name:'Save file'}
+];
+const BUILD_GOALS=[
+  {id:'paris',icon:'cloudRain',label:'Check Paris weather &amp; email me if I need an umbrella',
+   plain:'Check tomorrow\'s weather in Paris and email me if I should pack an umbrella.',
+   steps:[
+     {think:"I don't know tomorrow's weather — I must look it up, not guess. I'll use the weather tool.",tool:'weather',
+      act:'<span class="fn">get_weather</span>(<span class="arg">city</span>:"Paris", <span class="arg">day</span>:"tomorrow")',obs:'<span class="ret">→ { rain: 80%, high: 14°C }</span>'},
+     {think:"80% rain is high — worth a heads-up. I'll email the reminder.",tool:'email',
+      act:'<span class="fn">send_email</span>(<span class="arg">to</span>:"you", <span class="arg">body</span>:"Pack an umbrella")',obs:'<span class="ret">→ { status: "sent" }</span>'}
+   ],
+   done:"Checked Paris (80% rain, 14°C) and <b>emailed you</b> a reminder to pack an umbrella."},
+
+  {id:'tip',icon:'euro',label:'Split a €240 dinner bill 3 ways with an 18% tip',
+   plain:'Work out an 18% tip on a €240 bill, split 3 ways.',
+   steps:[
+     {think:"This is pure arithmetic — no live data needed. The calculator is the right tool.",tool:'calc',
+      act:'<span class="fn">calculator</span>("240 × 1.18 ÷ 3")',obs:'<span class="ret">→ 94.40</span>'}
+   ],
+   done:"Each person pays <b>€94.40</b> — that's €240 plus an 18% tip, split three ways."},
+
+  {id:'pizza',icon:'utensils',label:'Find a great pizza place &amp; book Friday 8pm dinner',
+   plain:'Find a well-rated pizza place and put dinner on my calendar for Friday 8pm.',
+   steps:[
+     {think:"Finding a good spot means checking live reviews — that's a web search.",tool:'search',
+      act:'<span class="fn">web_search</span>("best pizza near me")',obs:'<span class="ret">→ { top: "Da Marco — 4.7/5" }</span>'},
+     {think:"Now I'll put it on the calendar so it isn't forgotten.",tool:'calendar',
+      act:'<span class="fn">calendar.add</span>("Dinner @ Da Marco", "Fri 20:00")',obs:'<span class="ret">→ { event: created }</span>'}
+   ],
+   done:"Found <b>Da Marco (4.7/5)</b> and added dinner to your calendar for <b>Friday 8pm</b>."},
+
+  {id:'research',icon:'flask',label:'Research AI-agent news &amp; save a 1-line summary',
+   plain:'Research the latest AI-agent news and save me a one-line summary.',
+   steps:[
+     {think:"News changes daily — I need a live web search for what's current.",tool:'search',
+      act:'<span class="fn">web_search</span>("latest AI agents news 2026")',obs:'<span class="ret">→ { 3 articles found }</span>'},
+     {think:"I'll condense it and write the summary to a file for you.",tool:'file',
+      act:'<span class="fn">save_file</span>("summary.txt", "…")',obs:'<span class="ret">→ { saved }</span>'}
+   ],
+   done:"Saved <b>summary.txt</b> — “Agents are moving from flashy demos into everyday production tools.”"}
+];
+let bSel='paris',bEnabled=new Set(BUILD_TOOLS.map(t=>t.key)),bRunning=false;
+const goalList=document.getElementById('goalList'),toolGrid=document.getElementById('toolGrid'),
+  buildBody=document.getElementById('buildBody'),buildStatus=document.getElementById('buildStatus'),
+  buildRunBtn=document.getElementById('buildRun'),buildStat=document.getElementById('buildStat');
+const PLACEHOLDER='<div class="turn" style="opacity:1;transform:none"><div class="txt">'+icon('arrowRight')+' Configure your agent on the left, then press <b>Run agent</b>.</div></div>';
+function bToolName(k){const t=BUILD_TOOLS.find(x=>x.key===k);return t?t.name:k;}
+function bSleep(ms){return new Promise(r=>setTimeout(r,ms));}
+function renderGoalList(){
+  goalList.innerHTML='';
+  BUILD_GOALS.forEach(g=>{
+    const b=document.createElement('button');
+    b.className='goal-chip'+(g.id===bSel?' sel':'');
+    b.innerHTML='<span class="gi">'+icon(g.icon)+'</span><span>'+g.label+'</span>';
+    b.onclick=()=>{if(bRunning)return;bSel=g.id;renderGoalList();bResetOut();};
+    goalList.appendChild(b);
+  });
+}
+function renderToolGrid(){
+  toolGrid.innerHTML='';
+  BUILD_TOOLS.forEach(t=>{
+    const on=bEnabled.has(t.key),b=document.createElement('button');
+    b.className='tool-chip'+(on?' on':'');
+    b.innerHTML='<span class="ic">'+icon(t.icon)+'</span>'+t.name+'<span class="sw">'+(on?'ON':'OFF')+'</span>';
+    b.onclick=()=>{if(bRunning)return;on?bEnabled.delete(t.key):bEnabled.add(t.key);renderToolGrid();};
+    toolGrid.appendChild(b);
+  });
+}
+function bAppend(cls,lbl,txt,tool){
+  const d=document.createElement('div');d.className='turn';
+  d.innerHTML='<span class="lbl '+cls+'">'+lbl+'</span><div class="txt">'+txt+'</div>'+(tool?'<div class="tool">'+tool+'</div>':'');
+  buildBody.appendChild(d);
+}
+function bResetOut(){buildBody.innerHTML=PLACEHOLDER;buildStatus.className='build-status';buildStatus.innerHTML='';buildStat.textContent='idle';buildStat.style.color='var(--color-ink-faint)';}
+function bStatus(kind,txt){buildStatus.className='build-status show '+kind;buildStatus.innerHTML=txt;}
+async function runBuild(){
+  if(bRunning)return;
+  const goal=BUILD_GOALS.find(g=>g.id===bSel);if(!goal)return;
+  bRunning=true;
+  buildRunBtn.innerHTML=icon('loader','spin')+'Running…';buildRunBtn.disabled=true;
+  buildBody.innerHTML='';buildStatus.className='build-status';
+  buildStat.textContent='running';buildStat.style.color='var(--color-amber)';
+  bAppend('plan','Goal',goal.plain);
+  await bSleep(650);
+  let blocked=false;
+  for(const step of goal.steps){
+    bAppend('think','Think',step.think);
+    await bSleep(950);
+    if(bEnabled.has(step.tool)){
+      bAppend('act','Act · tool call','Calling the '+bToolName(step.tool)+' tool…',step.act);
+      await bSleep(850);
+      bAppend('observe','Observe · result','The tool answered.',step.obs);
+      await bSleep(850);
+    } else {
+      bAppend('error','Blocked','I planned to use the <b>'+bToolName(step.tool)+'</b> tool here — but it isn\'t switched on. Without it I can\'t take this step, so I have to stop.');
+      blocked=true;break;
+    }
+  }
+  if(blocked){
+    buildStat.textContent='stuck';buildStat.style.color='var(--color-danger)';
+    bStatus('blocked',icon('ban')+' Agent stuck. It had the right plan but was missing a tool. Switch it on and run again — same brain, brand-new ability.');
+  } else {
+    await bSleep(300);
+    bAppend('answer','Final answer',goal.done);
+    buildStat.textContent='done';buildStat.style.color='var(--color-green)';
+    bStatus('ok',icon('check')+' Goal met. The agent looped think → act → observe with the tools you gave it, then answered.');
+  }
+  buildRunBtn.innerHTML=icon('play')+'Run agent';buildRunBtn.disabled=false;bRunning=false;
+}
+buildRunBtn.addEventListener('click',runBuild);
+document.getElementById('buildReset').addEventListener('click',()=>{if(!bRunning)bResetOut();});
+buildRunBtn.innerHTML=icon('play')+'Run agent';
+document.getElementById('buildReset').innerHTML=icon('rotate')+'Clear';
+renderGoalList();renderToolGrid();bResetOut();
+</script>
+</body>
+</html>
